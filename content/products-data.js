@@ -1,6 +1,65 @@
 // 官网受控发布接口生成的产品目录。
 window.CONTROLROOKIE_MANAGED_PRODUCTS = [
   {
+    "id": "cr-iec-converter",
+    "contentId": "cr-iec-converter-20261117",
+    "type": {
+      "zh": "产品",
+      "en": "Product"
+    },
+    "title": {
+      "zh": "cr-iec-converter",
+      "en": "cr-iec-converter"
+    },
+    "copy": {
+      "zh": "转换 CODESYS 工程中的 ST、LD、FBD、CFC 和 SFC，减少人工翻译和逻辑重写。",
+      "en": "Convert ST, LD, FBD, CFC, and SFC in CODESYS projects with less manual rewriting."
+    },
+    "href": "products/cr-iec-converter/index.html",
+    "version": "V1.0",
+    "cardPills": {
+      "zh": [
+        "CODESYS",
+        "IEC 61131-3",
+        "完整介绍"
+      ],
+      "en": [
+        "CODESYS",
+        "IEC 61131-3",
+        "Full introduction"
+      ]
+    },
+    "status": {
+      "zh": "规划中",
+      "en": "Planned"
+    },
+    "access": {
+      "zh": "受控开放",
+      "en": "Controlled"
+    },
+    "pain": {
+      "zh": "转换 CODESYS 工程中的 ST、LD、FBD、CFC 和 SFC，减少人工翻译和逻辑重写。",
+      "en": "Convert ST, LD, FBD, CFC, and SFC in CODESYS projects with less manual rewriting."
+    },
+    "capabilities": {
+      "zh": [],
+      "en": []
+    },
+    "workflow": {
+      "zh": [],
+      "en": []
+    },
+    "delivery": {
+      "zh": "具体交付范围以产品说明为准。",
+      "en": "Delivery scope follows the product specification."
+    },
+    "cover": "assets/products/cr-iec-converter/cover_master-190d122e.png",
+    "cardCoverFocus": "center",
+    "aliases": "",
+    "keywords": "cr-iec-converter cr-iec-converter",
+    "publishAt": "2026-11-17T11:00:00+08:00"
+  },
+  {
     "id": "cr-st-expert",
     "contentId": "cr-st-expert",
     "type": {
