@@ -53,7 +53,7 @@ window.CONTROLROOKIE_MANAGED_PRODUCTS = [
       "zh": "具体交付范围以产品说明为准。",
       "en": "Delivery scope follows the product specification."
     },
-    "cover": "assets/products/cr-iec-converter/cover_master-190d122e.png",
+    "cover": "assets/products/cr-iec-converter/iec-converter-card.svg",
     "cardCoverFocus": "center",
     "aliases": "",
     "keywords": "cr-iec-converter cr-iec-converter",
@@ -238,14 +238,13 @@ window.CONTROLROOKIE_MANAGED_PRODUCTS = [
   }
 ];
 if (window.CONTROLROOKIE_SITE_DATA) {
-  const managedIds = new Set(window.CONTROLROOKIE_MANAGED_PRODUCTS.map((item) => item.id));
   const existingProducts = window.CONTROLROOKIE_SITE_DATA.products;
   const existingIds = new Set(existingProducts.map((item) => item.id));
   window.CONTROLROOKIE_SITE_DATA.products = [
     ...existingProducts.map((item) => {
       const managed = window.CONTROLROOKIE_MANAGED_PRODUCTS.find((entry) => entry.id === item.id);
-      return managed ? {...item, introductionHref: managed.href} : item;
+      return managed ? {...item, introductionHref: managed.href, publishAt: managed.publishAt} : item;
     }),
     ...window.CONTROLROOKIE_MANAGED_PRODUCTS.filter((item) => !existingIds.has(item.id)),
-  ];
+  ].sort((a, b) => (Date.parse(a.publishAt) || Infinity) - (Date.parse(b.publishAt) || Infinity));
 }

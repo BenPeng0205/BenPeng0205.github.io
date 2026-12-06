@@ -10,7 +10,7 @@
       "slug": "codesys-http-foundation-01",
       "title": "第01篇_HTTP 到底是什么：请求、响应、资源和 URL",
       "summary": "先不写 PLC 状态机，也不背术语。从上位机读取设备状态这个需求出发，把 Client、Server、资源、URL、请求、响应、方法、状态码、Header 和 Body 放进同一笔真实对话。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第01篇_HTTP 到底是什么：请求、响应、资源和 URL.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第01篇_HTTP 到底是什么：请求、响应、资源和 URL.md",
       "content_hash": "cb7f54f733e64eb5418d8941323321cf815b9141ccadd573b2c056e1a8e20d17",
       "publish_at": "2026-07-16T19:00:00+08:00",
       "category": {
@@ -45,7 +45,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-01\\第01篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-01\\第01篇_核心架构图.png",
           "filename": "第01篇_核心架构图.png",
           "sha256": "7c5c84a0ab32c4cf64ba0407e0374171836f6ee868697ba98f44d9b5a8e826b9"
         }
@@ -64,7 +64,7 @@
       "slug": "codesys-http-foundation-02",
       "title": "第02篇_输入一个 URL 以后，一次 HTTP 事务经历了什么",
       "summary": "用 `http://192.168.1.20:8088/api/status` 跟踪同一笔事务：URL 怎样拆成连接参数与消息参数，请求怎样到达 PLC，响应又怎样回到 Client。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第02篇_输入一个 URL 以后，一次 HTTP 事务经历了什么.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第02篇_输入一个 URL 以后，一次 HTTP 事务经历了什么.md",
       "content_hash": "e1dc8cb71bb6562c02a400b4e6860ef2b493b296a8c0f99cbddcf589eaca908b",
       "publish_at": "2026-07-18T19:00:00+08:00",
       "category": {
@@ -99,7 +99,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-02\\第02篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-02\\第02篇_核心架构图.png",
           "filename": "第02篇_核心架构图.png",
           "sha256": "c7911811115cccaa7d5b87d89f0001d1f35f5325df8b340c90a30c70c343f404"
         }
@@ -118,7 +118,7 @@
       "slug": "codesys-http-foundation-03",
       "title": "第03篇_TCP 已经连接，为什么 HTTP 消息还没有收完整",
       "summary": "TCP 交付连续有序的字节，不交付 HTTP 消息。本文把半包、粘连、Header 结束、Content-Length、chunked 和连接关闭放进 PLC 扫描周期解释。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第03篇_TCP 已经连接，为什么 HTTP 消息还没有收完整.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第03篇_TCP 已经连接，为什么 HTTP 消息还没有收完整.md",
       "content_hash": "76b65afa41982681114fa5411e1385ddf18b765ff57605ab61cea5bf9add2bef",
       "publish_at": "2026-07-20T19:00:00+08:00",
       "category": {
@@ -153,7 +153,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-03\\第03篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-03\\第03篇_核心架构图.png",
           "filename": "第03篇_核心架构图.png",
           "sha256": "abb7d4d52eececc7702f33022221818a6b61d6ca59713fba66a0ffb385aecdf9"
         }
@@ -172,7 +172,7 @@
       "slug": "codesys-http-foundation-04",
       "title": "第04篇_把 HTTP 放进 PLC：扫描周期、缓冲区、状态机和能力边界",
       "summary": "HTTP 语法只是入口。真正的 PLC 实现还要解决周期调用、固定内存、连接生命周期、角色分层、错误诊断和可验证边界。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第04篇_把 HTTP 放进 PLC：扫描周期、缓冲区、状态机和能力边界.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第04篇_把 HTTP 放进 PLC：扫描周期、缓冲区、状态机和能力边界.md",
       "content_hash": "ebd29a6e9c84b176a30a8f31181f58beebe4e09ab82337e8efc00941fff9575a",
       "publish_at": "2026-07-22T19:00:00+08:00",
       "category": {
@@ -207,7 +207,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-04\\第04篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-04\\第04篇_核心架构图.png",
           "filename": "第04篇_核心架构图.png",
           "sha256": "c5cc27d7310b79b855d4325c4114877f6b2ce48211bc9eafb33f6eac93134509"
         }
@@ -226,7 +226,7 @@
       "slug": "codesys-http-server-01",
       "title": "第05篇_Server 01｜先跑通最小请求：200 OK 和 pong",
       "summary": "先建立一条最小可运行 Server 闭环：PLC 监听 8088，外部请求 `/api/ping`，返回带正确状态行、长度和关闭策略的 `pong`。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第05篇_Server 01｜先跑通最小请求：200 OK 和 pong.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第05篇_Server 01｜先跑通最小请求：200 OK 和 pong.md",
       "content_hash": "ceab736041f8d104eee03b17e9bc9844da4d49f652850ac32f060d03098c72bd",
       "publish_at": "2026-07-24T19:00:00+08:00",
       "category": {
@@ -261,7 +261,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-05\\第05篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-05\\第05篇_核心架构图.png",
           "filename": "第05篇_核心架构图.png",
           "sha256": "e5290cca3d9c07f28166c605ba887aabb4d4120e8cc07a6252fc7b0f9466176b"
         }
@@ -280,7 +280,7 @@
       "slug": "codesys-http-server-02",
       "title": "第06篇_Server 02｜监听端口以后，PLC 为什么还没有收到请求",
       "summary": "监听句柄只说明 Server 可以接入 TCP 连接。真正的 HTTP 请求还要经过 Accept、单连接读取、消息完整性判断和协议解析。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第06篇_Server 02｜监听端口以后，PLC 为什么还没有收到请求.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第06篇_Server 02｜监听端口以后，PLC 为什么还没有收到请求.md",
       "content_hash": "bd03cb04896c7a07e8be0d51b76ab43bf305d31a029b1af3def30533ded63f7d",
       "publish_at": "2026-07-26T19:00:00+08:00",
       "category": {
@@ -315,7 +315,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-06\\第06篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-06\\第06篇_核心架构图.png",
           "filename": "第06篇_核心架构图.png",
           "sha256": "a3bf387a5b0c771b81db9b70bae76c223e9be8081be072f309078a7d8f225956"
         }
@@ -334,7 +334,7 @@
       "slug": "codesys-http-server-03",
       "title": "第07篇_Server 03｜多客户端接入，连接槽位和生命周期怎么设计",
       "summary": "一个监听端口背后可能同时存在多个 TCP 连接。PLC 需要固定槽位、独立状态和可回收句柄，不能用一个全局接收缓冲区处理所有客户端。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第07篇_Server 03｜多客户端接入，连接槽位和生命周期怎么设计.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第07篇_Server 03｜多客户端接入，连接槽位和生命周期怎么设计.md",
       "content_hash": "714066fea2e5eaefc8ceef0457056ec05dbadca5dcc59f1c68f93b4fdd855d95",
       "publish_at": "2026-08-02T19:00:00+08:00",
       "category": {
@@ -400,7 +400,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-07\\第07篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-07\\第07篇_核心架构图.png",
           "filename": "第07篇_核心架构图.png",
           "sha256": "aab0692cda31067effd231e7822b1cf73981bcd161dfddc84058803507371408"
         }
@@ -419,7 +419,7 @@
       "slug": "codesys-http-server-04",
       "title": "第08篇_Server 04｜Header 收完了，为什么请求仍然不完整",
       "summary": "`$R$N$R$N` 只标志 Header 结束。Server 还要根据 Content-Length、Transfer-Encoding 或连接策略判断 Body 是否完整。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第08篇_Server 04｜Header 收完了，为什么请求仍然不完整.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第08篇_Server 04｜Header 收完了，为什么请求仍然不完整.md",
       "content_hash": "965e73c5b1bff8b59cdae9003baf6eb018128b09fb7d5e47ce2e813e80f75214",
       "publish_at": "2026-08-04T19:00:00+08:00",
       "category": {
@@ -485,7 +485,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-08\\第08篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-08\\第08篇_核心架构图.png",
           "filename": "第08篇_核心架构图.png",
           "sha256": "8601c5448fcdb0d440559ca5e003b2a0d42fce4d68fb813b84df451335f70b26"
         }
@@ -504,7 +504,7 @@
       "slug": "codesys-http-server-05",
       "title": "第09篇_Server 05｜固定长度与 chunked 的消息边界",
       "summary": "普通 Body 按 Content-Length 收齐，chunked Body 按块长度和终止块解码。两套边界不能混用，也不能依赖字符串结束符猜测。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第09篇_Server 05｜固定长度与 chunked 的消息边界.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第09篇_Server 05｜固定长度与 chunked 的消息边界.md",
       "content_hash": "299330b1fefcc5cd2a4b22fd163ff13b2e990cb50d34edfaffaceb25d1f59f32",
       "publish_at": "2026-08-06T19:00:00+08:00",
       "category": {
@@ -570,7 +570,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-09\\第09篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-09\\第09篇_核心架构图.png",
           "filename": "第09篇_核心架构图.png",
           "sha256": "4436c038b5012c829aeb7394eac35bff480ca72d3f9e798bc94711b147a76c6c"
         }
@@ -589,7 +589,7 @@
       "slug": "codesys-http-server-06",
       "title": "第10篇_Server 06｜路由、状态码和响应关闭不能靠拼字符串",
       "summary": "Server 响应需要状态行、Content-Type、Content-Length、附加 Header、Body 和连接策略保持一致。业务结果必须先进入结构体，再由 Builder 统一生成报文。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第10篇_Server 06｜路由、状态码和响应关闭不能靠拼字符串.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第10篇_Server 06｜路由、状态码和响应关闭不能靠拼字符串.md",
       "content_hash": "ee4418a15aca17c8a7775c7ee66d8190629facbdc849a17866085e811cc7a494",
       "publish_at": "2026-08-08T19:00:00+08:00",
       "category": {
@@ -655,7 +655,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-10\\第10篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-10\\第10篇_核心架构图.png",
           "filename": "第10篇_核心架构图.png",
           "sha256": "e6076aed0ad69cb4fde8fecc36fca693518bbd5e8ecdf9eb5dee8503c17dded4"
         }
@@ -674,7 +674,7 @@
       "slug": "codesys-http-server-07",
       "title": "第11篇_Server 07｜用通信猫、curl 和在线变量完成真机验收",
       "summary": "Server 真机通过不能只看一张外部工具截图。至少要把监听、请求、响应、协议错误和连接清理五类证据与 PLC 在线变量对应起来。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第11篇_Server 07｜用通信猫、curl 和在线变量完成真机验收.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第11篇_Server 07｜用通信猫、curl 和在线变量完成真机验收.md",
       "content_hash": "f33f5135316c3f5a1b9c388384c071e90769bdb1930f2832f3f4c5836fed3690",
       "publish_at": "2026-08-09T19:00:00+08:00",
       "category": {
@@ -709,7 +709,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-11\\第11篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-11\\第11篇_核心架构图.png",
           "filename": "第11篇_核心架构图.png",
           "sha256": "7ee776a39c5209ab8f6873b4a368973bfeb746161c1451bcc1f05a0ac13a8053"
         }
@@ -728,7 +728,7 @@
       "slug": "codesys-http-client-01",
       "title": "第12篇_Client 01｜先让 PLC 完成第一次 HTTP GET",
       "summary": "先用固定地址、固定路径、无 Body GET 和短连接跑通 Client 最小闭环，明确 Execute、Connect、Send、Receive、Done 各自代表什么。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第12篇_Client 01｜先让 PLC 完成第一次 HTTP GET.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第12篇_Client 01｜先让 PLC 完成第一次 HTTP GET.md",
       "content_hash": "29f26e5e7c26d1824f49182cb2c443251a1fb5670aefeb17b0f4b42edff1b12d",
       "publish_at": "2026-08-10T19:00:00+08:00",
       "category": {
@@ -763,7 +763,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-12\\第12篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-12\\第12篇_核心架构图.png",
           "filename": "第12篇_核心架构图.png",
           "sha256": "cbadb15aa6ccbad6d982b2ed03ca5fd815b0c84e076df22cc07b7b36488f7232"
         }
@@ -782,7 +782,7 @@
       "slug": "codesys-http-client-02",
       "title": "第13篇_Client 02｜TCP 连接成功，为什么 HTTP 请求还没有成功",
       "summary": "PLC Client 的完成条件不是 connect 成功，也不是 Write 返回完成，而是请求发送完毕并收到一条边界完整、解析成功的 HTTP 响应。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第13篇_Client 02｜TCP 连接成功，为什么 HTTP 请求还没有成功.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第13篇_Client 02｜TCP 连接成功，为什么 HTTP 请求还没有成功.md",
       "content_hash": "0d2533e48218b0b61f4c0f39483e83a77f96922204f7d4b3c3cdd621ded2641a",
       "publish_at": "2026-08-12T19:00:00+08:00",
       "category": {
@@ -851,7 +851,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-13\\第13篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-13\\第13篇_核心架构图.png",
           "filename": "第13篇_核心架构图.png",
           "sha256": "3033a1373cc94b4d73f70f1dec0c952e94751c95f850f118c5052d53e119f6e0"
         }
@@ -870,7 +870,7 @@
       "slug": "codesys-http-client-03",
       "title": "第14篇_Client 03｜URI、Host 和请求头怎样构造",
       "summary": "远端 IP、URI、请求目标和 Host 是不同概念。Client 必须把连接地址和 HTTP 语义分开处理，才能访问反向代理或同 IP 多站点服务。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第14篇_Client 03｜URI、Host 和请求头怎样构造.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第14篇_Client 03｜URI、Host 和请求头怎样构造.md",
       "content_hash": "561990d318e667d7b39c45a23aac73d5137bf7edb6e6046ebba0ac442509f624",
       "publish_at": "2026-08-14T19:00:00+08:00",
       "category": {
@@ -905,7 +905,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-14\\第14篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-14\\第14篇_核心架构图.png",
           "filename": "第14篇_核心架构图.png",
           "sha256": "4f137a860c198ca51b0cc4c4ce84ace6ff6b66ddf304db0b045e3bca21613bff"
         }
@@ -924,7 +924,7 @@
       "slug": "codesys-http-client-04",
       "title": "第15篇_Client 04｜GET、POST 和 Body 怎样保持一致",
       "summary": "方法、Content-Type、Content-Length 和 Body 必须作为一个请求模型处理。GET 与 POST 的差别不能只落在 start-line 的一个单词。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第15篇_Client 04｜GET、POST 和 Body 怎样保持一致.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第15篇_Client 04｜GET、POST 和 Body 怎样保持一致.md",
       "content_hash": "79a67baf6b434616069401a0132806ef30f007c159ce71dc15db8a337c075473",
       "publish_at": "2026-08-16T19:00:00+08:00",
       "category": {
@@ -959,7 +959,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-15\\第15篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-15\\第15篇_核心架构图.png",
           "filename": "第15篇_核心架构图.png",
           "sha256": "dfab5c23c3f2f05352bdbffd91d1b918051e83ae61d97251fb1b46be6bee082e"
         }
@@ -978,7 +978,7 @@
       "slug": "codesys-http-client-05",
       "title": "第16篇_Client 05｜状态行、Header 和响应 Body 怎样完整接收",
       "summary": "Client 收到第一段响应后，应先解析状态行和 Header，再根据边界字段判断 Body。状态码 200 也不能替代完整性检查。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第16篇_Client 05｜状态行、Header 和响应 Body 怎样完整接收.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第16篇_Client 05｜状态行、Header 和响应 Body 怎样完整接收.md",
       "content_hash": "3abd81c83f49cab7f266774359fe3816d98e7caff559e156328b128d74774693",
       "publish_at": "2026-08-18T19:00:00+08:00",
       "category": {
@@ -1054,7 +1054,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-16\\第16篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-16\\第16篇_核心架构图.png",
           "filename": "第16篇_核心架构图.png",
           "sha256": "85fce87f7e6fadc8bb3e7325aa31f79fd283a791e62184c059063a11a919dcbc"
         }
@@ -1073,7 +1073,7 @@
       "slug": "codesys-http-client-06",
       "title": "第17篇_Client 06｜chunked、关闭和 keep-alive 边界",
       "summary": "Client 可能遇到固定长度、chunked 或连接关闭三种响应收口方式。连接复用只能在上一条响应边界清楚后继续。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第17篇_Client 06｜chunked、关闭和 keep-alive 边界.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第17篇_Client 06｜chunked、关闭和 keep-alive 边界.md",
       "content_hash": "32e981badbfbbfac03c8fd3f1c0f58a84bdc58549d4372033f9f9b938c378a4a",
       "publish_at": "2026-08-20T19:00:00+08:00",
       "category": {
@@ -1149,7 +1149,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-17\\第17篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-17\\第17篇_核心架构图.png",
           "filename": "第17篇_核心架构图.png",
           "sha256": "20a4750676a30b99043ddbe791f35ccade295c5a220d160aeae3cadc6655b7c2"
         }
@@ -1168,7 +1168,7 @@
       "slug": "codesys-http-client-07",
       "title": "第18篇_Client 07｜超时、断线、重试和真机验证怎样收口",
       "summary": "超时不是一个统一故障。连接超时、发送失败、响应超时和协议错误需要不同恢复策略，自动重试也必须满足幂等和次数边界。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第18篇_Client 07｜超时、断线、重试和真机验证怎样收口.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第18篇_Client 07｜超时、断线、重试和真机验证怎样收口.md",
       "content_hash": "61e45b884497eff6a61c359c6ba0957cbd2b1b0e0baab89a3684b055e9577b9f",
       "publish_at": "2026-08-22T19:00:00+08:00",
       "category": {
@@ -1237,7 +1237,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-18\\第18篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-18\\第18篇_核心架构图.png",
           "filename": "第18篇_核心架构图.png",
           "sha256": "cbfede84d526eee5dbefae6f152f6efd207cff755f7b8b970483401fd50f2e3d"
         }
@@ -1256,7 +1256,7 @@
       "slug": "codesys-http-source-update-01",
       "title": "第19篇_源码加更 01｜公共类型、配置和请求响应数据模型",
       "summary": "公共类型决定整个协议栈能表达什么，GVL 常量决定它能承受多大的报文和多少连接。先公开这些文件，后续阅读 Parser、Server 和 Client 才有统一坐标。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第19篇_源码加更 01｜公共类型、配置和请求响应数据模型.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第19篇_源码加更 01｜公共类型、配置和请求响应数据模型.md",
       "content_hash": "32378c91273b67218f14d1526115190523cd24aa81136d497769a1cabdad6d5c",
       "publish_at": "2026-08-24T19:00:00+08:00",
       "category": {
@@ -1326,7 +1326,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-19\\第19篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-19\\第19篇_核心架构图.png",
           "filename": "第19篇_核心架构图.png",
           "sha256": "c8356422f926c276398709acc9ea5402cd0667b0b3ebdd587ecc553e9180da21"
         }
@@ -1345,7 +1345,7 @@
       "slug": "codesys-http-source-update-02",
       "title": "第20篇_源码加更 02｜Parser、Header 与长度解析",
       "summary": "这一组代码负责把原始 HTTP 文本变成结构化请求或响应，并拒绝 Host、Header、Content-Length 与 Transfer-Encoding 的歧义。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第20篇_源码加更 02｜Parser、Header 与长度解析.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第20篇_源码加更 02｜Parser、Header 与长度解析.md",
       "content_hash": "b1d630a8581e1b46a93589e8f1239a4b6dd3d6c208a55211c83d1f5a87e7440c",
       "publish_at": "2026-08-31T19:00:00+08:00",
       "category": {
@@ -1415,7 +1415,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-20\\第20篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-20\\第20篇_核心架构图.png",
           "filename": "第20篇_核心架构图.png",
           "sha256": "627fa408c41696621a3ebda7c788d6faeaf182e08114b3dc844b5fa11e4045dd"
         }
@@ -1434,7 +1434,7 @@
       "slug": "codesys-http-source-update-03",
       "title": "第21篇_源码加更 03｜Builder、方法转换和状态码文本",
       "summary": "构造器把结构体变成对端可识别的 HTTP/1.1 报文。方法文本、原因短语、长度和连接策略在这里统一收口。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第21篇_源码加更 03｜Builder、方法转换和状态码文本.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第21篇_源码加更 03｜Builder、方法转换和状态码文本.md",
       "content_hash": "8b3159453f28603657d53a410fac7d31e36b651b6cbf5de3fb42ffbe243b82c7",
       "publish_at": "2026-09-02T19:00:00+08:00",
       "category": {
@@ -1504,7 +1504,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-21\\第21篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-21\\第21篇_核心架构图.png",
           "filename": "第21篇_核心架构图.png",
           "sha256": "5b8bcae9c706a599eb840be528bf06b056fedaec3cfa4f9a1d3bc4acabfe935e"
         }
@@ -1523,7 +1523,7 @@
       "slug": "codesys-http-source-update-04",
       "title": "第22篇_源码加更 04｜chunked 解码器和十六进制块长度解析",
       "summary": "这一组代码覆盖 chunk-size、分号扩展、CRLF、0 终止块、trailer 边界和 Body 容量检查。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第22篇_源码加更 04｜chunked 解码器和十六进制块长度解析.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第22篇_源码加更 04｜chunked 解码器和十六进制块长度解析.md",
       "content_hash": "80ffb64031f98a33df913c85d60434154827c4712bea5d1f61c51f63152feb4f",
       "publish_at": "2026-09-04T19:00:00+08:00",
       "category": {
@@ -1593,7 +1593,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-22\\第22篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-22\\第22篇_核心架构图.png",
           "filename": "第22篇_核心架构图.png",
           "sha256": "2bda64b678734bb053e62c4b5a87d7f37846e0a818b879647fc3018bace526e9"
         }
@@ -1612,7 +1612,7 @@
       "slug": "codesys-http-source-update-05",
       "title": "第23篇_源码加更 05｜HTTP Server、连接实例和诊断数据",
       "summary": "Server 外层负责监听和多槽位调度，单连接 FB 负责 Read、解析、路由、构造、Write 与清理。两个层级必须一起公开才能看清生命周期。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第23篇_源码加更 05｜HTTP Server、连接实例和诊断数据.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第23篇_源码加更 05｜HTTP Server、连接实例和诊断数据.md",
       "content_hash": "3333dca4e9541e34f0b1087fb4ac816bcd6ee6ccc88ab94de3f65ca9eae8b051",
       "publish_at": "2026-09-12T19:00:00+08:00",
       "category": {
@@ -1682,7 +1682,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-23\\第23篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-23\\第23篇_核心架构图.png",
           "filename": "第23篇_核心架构图.png",
           "sha256": "2731b54f8a92892931cfa39144c1a3242d38199a3ea7f4e70b72a74b542e8318"
         }
@@ -1701,7 +1701,7 @@
       "slug": "codesys-http-source-update-06",
       "title": "第24篇_源码加更 06｜HTTP Client 状态机和运行指标",
       "summary": "Client 源码展示一次主动请求怎样跨越连接、构造、发送、接收、解析和恢复阶段。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第24篇_源码加更 06｜HTTP Client 状态机和运行指标.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第24篇_源码加更 06｜HTTP Client 状态机和运行指标.md",
       "content_hash": "d9a95f4e069334ced2b6b341b7fde7469c96c5c76363413968725b92e607285d",
       "publish_at": "2026-09-14T19:00:00+08:00",
       "category": {
@@ -1771,7 +1771,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-24\\第24篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-24\\第24篇_核心架构图.png",
           "filename": "第24篇_核心架构图.png",
           "sha256": "5d2596249f3fc64665456d6911f51a8bdb0dc3e69761f6fd0c436ad0bc500830"
         }
@@ -1790,7 +1790,7 @@
       "slug": "codesys-http-source-update-07",
       "title": "第25篇_源码加更 07｜127 项离线测试框架完整源码",
       "summary": "离线测试不依赖真实网络，集中验证 Parser、Builder、chunked、边界值和错误路径，为真机测试提供稳定底座。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第25篇_源码加更 07｜127 项离线测试框架完整源码.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第25篇_源码加更 07｜127 项离线测试框架完整源码.md",
       "content_hash": "e26c0efb9c23185d428a67603e5f42c61fd2086e5fd63a91d1fe7894300a90f4",
       "publish_at": "2026-09-16T19:00:00+08:00",
       "category": {
@@ -1860,7 +1860,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-25\\第25篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-25\\第25篇_核心架构图.png",
           "filename": "第25篇_核心架构图.png",
           "sha256": "9e39af99f64a624dd6f379fc1e4f893b726a4ad8d428afe1e9c5b78119855286"
         }
@@ -1879,7 +1879,7 @@
       "slug": "codesys-http-source-update-08",
       "title": "第26篇_源码加更 08｜真机测试、编译入口和 PLC 主程序",
       "summary": "最后一组源码把公共内核、Server、Client、离线测试和真机测试装配到周期任务中，形成可复现工程入口。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第26篇_源码加更 08｜真机测试、编译入口和 PLC 主程序.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第26篇_源码加更 08｜真机测试、编译入口和 PLC 主程序.md",
       "content_hash": "7effa004c462716abb8d38bdc689d7ac9d2a44b208061a6fb483c368457d5069",
       "publish_at": "2026-09-28T19:00:00+08:00",
       "category": {
@@ -1949,7 +1949,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-26\\第26篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-26\\第26篇_核心架构图.png",
           "filename": "第26篇_核心架构图.png",
           "sha256": "64416adbf40cc015eb9380bab7c629ea4ff16b00ca272b24627f0aacdfe46af1"
         }
@@ -1968,7 +1968,7 @@
       "slug": "codesys-http-troubleshooting",
       "title": "第27篇_综合排障｜从现象反查状态、错误码、指标和连接快照",
       "summary": "把 HTTP 故障按监听、连接、消息边界、构造发送和业务响应五层拆开，建立一张可以直接用于现场的反查表。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第27篇_综合排障｜从现象反查状态、错误码、指标和连接快照.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第27篇_综合排障｜从现象反查状态、错误码、指标和连接快照.md",
       "content_hash": "b67381adbba880980320359897be0e1ee0d2b9a62de18968ab00aef0964cddc5",
       "publish_at": "2026-09-30T19:00:00+08:00",
       "category": {
@@ -2037,7 +2037,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-27\\第27篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-27\\第27篇_核心架构图.png",
           "filename": "第27篇_核心架构图.png",
           "sha256": "428e7bc743d833e2aa85cf1521df204dde85db51051a05a00f337822fc9d6cde"
         }
@@ -2056,7 +2056,7 @@
       "slug": "codesys-http-series-finale",
       "title": "第28篇_系列完结｜32 个源码文件怎样组成可复现的 HTTP 工程",
       "summary": "用一张完整索引收束 28 篇文章、32 个 ST 文件、离线测试和真机测试，明确当前版本能做什么、不能做什么以及怎样复现。",
-      "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第28篇_系列完结｜32 个源码文件怎样组成可复现的 HTTP 工程.md",
+      "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\第28篇_系列完结｜32 个源码文件怎样组成可复现的 HTTP 工程.md",
       "content_hash": "2a789029a3915010c5206a1e9c5ff20d6dd840844b7d6d48408fb459f9d63a9d",
       "publish_at": "2026-10-02T19:00:00+08:00",
       "category": {
@@ -2125,7 +2125,7 @@
       "assets": [
         {
           "kind": "inline",
-          "source_path": "E:\\Obsidian\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-28\\第28篇_核心架构图.png",
+          "source_path": "D:\\04_kb\\Work\\03_资源\\通信\\HTTP\\CodeSys_Http系列教程\\assets\\articles\\article-28\\第28篇_核心架构图.png",
           "filename": "第28篇_核心架构图.png",
           "sha256": "e7d659ff83aa365633c78ca66f952d4b7f0df482a995576ec292a46472a56de9"
         }
@@ -2164,6 +2164,10 @@
             "IEC 61131-3",
             "Full introduction"
           ]
+        },
+        "card_cover": {
+          "filename": "iec-converter-card.svg",
+          "sha256": "f266afa0a8e2de26801116eb592f391fc0c41f00345df1ab0b6d41de496ac116"
         }
       },
       "assets": [
