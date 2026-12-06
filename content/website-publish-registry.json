@@ -2237,8 +2237,8 @@
         }
       ],
       "product": {
-        "name_zh": "ST Expert",
-        "name_en": "ST Expert",
+        "name_zh": "cr-st-expert",
+        "name_en": "cr-st-expert",
         "description_zh": "一本给 AI 看的企业级 ST 标准化编程规范手册。",
         "description_en": "Engineering standards for AI-assisted Structured Text programming.",
         "full_introduction": true,
@@ -2297,8 +2297,8 @@
         }
       ],
       "product": {
-        "name_zh": "ST Graph",
-        "name_en": "ST Graph",
+        "name_zh": "cr-st-graph",
+        "name_en": "cr-st-graph",
         "description_zh": "一张给 AI 看的 CODESYS 工程代码图谱。",
         "description_en": "A CODESYS code graph for AI-assisted engineering.",
         "full_introduction": true,
@@ -2393,8 +2393,8 @@
         }
       ],
       "product": {
-        "name_zh": "SyncBridge",
-        "name_en": "SyncBridge",
+        "name_zh": "cr-syncbridge",
+        "name_en": "cr-syncbridge",
         "description_zh": "工程可读，差异可见，写回可控。",
         "description_en": "Readable projects, visible differences, controlled write-back.",
         "full_introduction": true,

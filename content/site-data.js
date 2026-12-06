@@ -234,7 +234,7 @@ window.CONTROLROOKIE_SITE_DATA = {
     {
       id: "syncbridge",
       type: { zh: "产品", en: "Product" },
-      title: { zh: "SyncBridge", en: "SyncBridge" },
+      title: { zh: "cr-syncbridge", en: "cr-syncbridge" },
       copy: {
         zh: "把 CodeSys 兼容 IDE 中受支持的工程对象导出为 Git 和 AI 可读文件，通过 Compare 逐对象、逐行审查真实差异，再由工程师确认后写回。",
         en: "Exports supported objects from CodeSys-compatible IDEs into files readable by Git and AI, reviews object and line-level differences through Compare, and writes approved updates back under engineer control.",

@@ -67,8 +67,8 @@ window.CONTROLROOKIE_MANAGED_PRODUCTS = [
       "en": "Product"
     },
     "title": {
-      "zh": "ST Expert",
-      "en": "ST Expert"
+      "zh": "cr-st-expert",
+      "en": "cr-st-expert"
     },
     "copy": {
       "zh": "一本给 AI 看的企业级 ST 标准化编程规范手册。",
@@ -126,8 +126,8 @@ window.CONTROLROOKIE_MANAGED_PRODUCTS = [
       "en": "Product"
     },
     "title": {
-      "zh": "ST Graph",
-      "en": "ST Graph"
+      "zh": "cr-st-graph",
+      "en": "cr-st-graph"
     },
     "copy": {
       "zh": "一张给 AI 看的 CODESYS 工程代码图谱。",
@@ -185,8 +185,8 @@ window.CONTROLROOKIE_MANAGED_PRODUCTS = [
       "en": "Product"
     },
     "title": {
-      "zh": "SyncBridge",
-      "en": "SyncBridge"
+      "zh": "cr-syncbridge",
+      "en": "cr-syncbridge"
     },
     "copy": {
       "zh": "工程可读，差异可见，写回可控。",
