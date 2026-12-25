@@ -31,7 +31,7 @@
     <header class="nav article-nav" aria-label="Article navigation">
       <a class="brand" href="../../index.html" aria-label="ControlRookie home">
         <span class="brand-logo" aria-hidden="true">
-          <img src="../../assets/images/brand/controlrookie-mark-latest.png" alt="">
+          <img src="../../assets/images/brand/controlrookie-mark-latest.png" srcset="../../assets/images/brand/controlrookie-mark-latest-120.webp" alt="">
         </span>
         <span>ControlRookie</span>
       </a>
@@ -96,7 +96,7 @@
             <div class="article-content">
               <p>做 cr-st-graph 的启发，来自 <a href="https://github.com/colbymchenry/codegraph" target="_blank" rel="noreferrer">CodeGraph</a> 这类开源代码图谱项目。我必须承认，最早我完全是被<a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noreferrer">Graphify</a>、<a href="https://github.com/colbymchenry/codegraph" target="_blank" rel="noreferrer">CodeGraph</a>这类工具超高的星标数先吸引，进而才关注了解，关注让我产生了一个问题：</p>
 <p><strong>AI 写 Python、Java、C++ 已经很厉害了，为什么大家还需要这些帮助 AI 理解代码的工具？</strong></p>
-<figure><img src="../../assets/products/cr-st-graph/cover-cr-st-graph.png" alt="cr-st-graph：一张给 AI 看的《CODESYS工程代码图谱》"><figcaption>cr-st-graph：一张给 AI 看的《CODESYS工程代码图谱》</figcaption></figure>
+<figure><img src="../../assets/products/cr-st-graph/cover-cr-st-graph.png" alt="cr-st-graph：一张给 AI 看的《CODESYS工程代码图谱》" width="1672" height="941"><figcaption>cr-st-graph：一张给 AI 看的《CODESYS工程代码图谱》</figcaption></figure>
 <h2 id="ai-codegraph">AI 会写代码，为什么还需要 CodeGraph？</h2>
 <p>让 AI 写一个函数，或者修改一段已经给出的代码，它可以直接开始分析。可面对一个具体项目，它还要先找到相关文件、查清调用、认准变量，再判断修改会影响哪里。</p>
 <p>这些信息本来就在代码里，但分散在不同文件中。AI 需要搜索、打开、追踪，才能把它们串起来。<strong>今天修改一个功能，明天调整另一段逻辑，相同的程序关系还可能再查一次</strong>。</p>
@@ -112,7 +112,7 @@
 <p>我们在 IDE 里习惯从项目树打开主程序、功能块、方法和全局变量表。可是准备修改一台泵的启动条件时，问题会超出项目树：哪个程序调用泵功能块？实例属于哪种类型？启动允许在哪里写入？自动和手动是不是都在读取它？</p>
 <p>项目树把对象放得整齐，这些横跨不同程序的联系，还要进入代码继续查。</p>
 <p><strong>项目树方便我们找到程序放在哪里；代码图谱进一步串起谁调用它、谁使用它、哪些地方读写同一个变量。</strong></p>
-<figure><img src="../../assets/products/cr-st-graph/01-codegraph-network.png" alt="项目树、工程关系网与本次阅读范围：AI沿关系找到相关程序"><figcaption>项目树、工程关系网与本次阅读范围：AI沿关系找到相关程序</figcaption></figure>
+<figure><img src="../../assets/products/cr-st-graph/01-codegraph-network.png" alt="项目树、工程关系网与本次阅读范围：AI沿关系找到相关程序" width="3360" height="1960" loading="lazy" decoding="async"><figcaption>项目树、工程关系网与本次阅读范围：AI沿关系找到相关程序</figcaption></figure>
 <p><strong>读图重点：</strong> 从左边的工程对象进入中间的关系网。需要修改启动允许时，沿写入和读取关系找到联锁、自动、手动程序，右边就得到这次应当阅读和复查的对象。工程里其他程序仍在图谱中，可以按任务继续查。</p>
 <p>就像电气图把端子和接线标清楚，代码图谱把程序和变量的联系标清楚。你不会因为会接线，就省掉查电气图；同样，AI 会写 ST，也值得有一张能查工程关系的图。</p>
 <h2 id="st-graph">因此，我做了 ST Graph</h2>
@@ -141,7 +141,7 @@
 <h3 id="section-a8e94644">先查关系，把相关程序找齐</h3>
 <p>ST Graph 帮助 AI 顺着工程关系找到：</p>
 <ul><li>三台电机分别使用哪个实例。</li><li>自动、手动程序在哪里调用这些实例。</li><li>哪些程序读取它们的运行状态和故障信息。</li></ul>
-<figure><img src="../../assets/products/cr-st-graph/02-st-network.png" alt="一个电机功能块、三个实例，以及调用和读取它们的程序"><figcaption>一个电机功能块、三个实例，以及调用和读取它们的程序</figcaption></figure>
+<figure><img src="../../assets/products/cr-st-graph/02-st-network.png" alt="一个电机功能块、三个实例，以及调用和读取它们的程序" width="2480" height="1680" loading="lazy" decoding="async"><figcaption>一个电机功能块、三个实例，以及调用和读取它们的程序</figcaption></figure>
 <p><strong>读图重点：</strong> 从 <code>FB_MotorControl</code> 找到上料、转运、出料三个实例，再沿关系查自动、手动的调用位置，以及报警、状态汇总的读取位置。三台电机的参数要分别落实，使用输出的程序也要一起核对。</p>
 <p><strong>先查清“谁在使用它”，再决定修改和检查范围。</strong></p>
 <h3 id="section-7eaaaf71">再改代码，把参数落实到每台电机</h3>
@@ -177,7 +177,7 @@
 <p><strong>把“先查关系、再改代码、改后复查”固定下来，图谱才能持续起作用。</strong></p>
 <h2 id="st-expert-syncbridge">和 ST Expert、SyncBridge 怎样搭配？</h2>
 <p>已有 ST 文件，可以直接使用 ST Graph。需要从 CODESYS IDE 导出程序、修改后再写回工程时，三个工具可以连接成下面这条流程。</p>
-<figure><img src="../../assets/products/cr-st-graph/03-tool-workflow.png" alt="从原工程到修改后的工程：导出、查关系、修改、复查、写回与验证"><figcaption>从原工程到修改后的工程：导出、查关系、修改、复查、写回与验证</figcaption></figure>
+<figure><img src="../../assets/products/cr-st-graph/03-tool-workflow.png" alt="从原工程到修改后的工程：导出、查关系、修改、复查、写回与验证" width="1640" height="1090" loading="lazy" decoding="async"><figcaption>从原工程到修改后的工程：导出、查关系、修改、复查、写回与验证</figcaption></figure>
 <p><strong>读图重点：</strong> 本轮从 CODESYS IDE 中的原工程出发，经导出、查关系、修改和复查，工程师确认后写回，再完成编译与功能验证，得到修改后的工程。虚线表示下一轮再从这个工程导出，已有图谱更新后继续使用。</p>
 <div class="article-table-wrap"><table>
 <thead><tr><th>工具</th><th>工程师可以怎样理解</th></tr></thead>

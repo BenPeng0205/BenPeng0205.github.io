@@ -31,7 +31,7 @@
     <header class="nav article-nav" aria-label="Article navigation">
       <a class="brand" href="../../index.html" aria-label="ControlRookie home">
         <span class="brand-logo" aria-hidden="true">
-          <img src="../../assets/images/brand/controlrookie-mark-latest.png" alt="">
+          <img src="../../assets/images/brand/controlrookie-mark-latest.png" srcset="../../assets/images/brand/controlrookie-mark-latest-120.webp" alt="">
         </span>
         <span>ControlRookie</span>
       </a>
@@ -94,7 +94,7 @@
           </aside>
           <div class="article-main">
             <div class="article-content">
-              <figure><img src="../../assets/products/cr-iec-converter/cover_master-190d122e.png" alt="5种IEC语言双向转换｜cr-iec-converter"><figcaption>5种IEC语言双向转换｜cr-iec-converter</figcaption></figure>
+              <figure><img src="../../assets/products/cr-iec-converter/cover_master-190d122e.png" alt="5种IEC语言双向转换｜cr-iec-converter" width="1920" height="1080"><figcaption>5种IEC语言双向转换｜cr-iec-converter</figcaption></figure>
 <p>说来惭愧，我自己十多年的自动化经验，从接触自动化第一天就使用ST / SCL，到今天依然不会写梯形图，不管什么情况、什么场景，我的“唯一、不是第一”编程语言只有ST / SCL……虽然十多年来，我始终要求我的团队成员必须尽量使用ST / SCL，AI时代更是应该毫无疑问地坚定这一点，但这仅仅只能是一部分人的选择，不能说明其他图形化语言的市场和竞争力！所以经常看到一堆工程师针对“到底ST好还是图形编程语言好”争得面红耳赤，其实大可不必！</p>
 <p>不同的自动化工程师都有自己习惯的编程语言、不同的行业有各自习惯主流的编程语言、不同业主和客户也往往有明确的编程语言要求。自己习惯用ST，项目却要求梯形图；已有程序用CFC写成，这次又需要换成另一种表达，这些都是自动化工程师在实际项目过程中避不开、深恶痛绝的翻译和重写的工作。重写时，条件要拆，变量要对应，功能块要重新放置和接线，计算与调用的先后也要核对。程序越多，这部分重复劳动越明显。</p>
 <p>纵然万般不合理、不情愿，甲方市场下这就是事实，不接受也得接受！</p>
@@ -110,26 +110,26 @@
 <h2 id="ld">LD：触点、支路与控制流程</h2>
 <p>支持以下逻辑关系和程序结构：</p>
 <ul><li><strong>触点关系</strong>：串联、并联、常闭取反，以及多层串并联条件。</li><li><strong>线圈和联锁</strong>：普通输出、自保持、启停联锁，以及条件置位、复位的已支持写法。</li><li><strong>IF判断</strong>：IF、IF/ELSE、IF/ELSIF/ELSE和已覆盖的嵌套判断；没有ELSE时保留原值。</li><li><strong>CASE选择</strong>：已支持的多路选择和默认分支，保留各分支的执行条件与赋值关系。</li><li><strong>运算与比较</strong>：变量赋值、算术、比较、中间结果，以及相关组合表达式。</li><li><strong>函数与FB调用</strong>：标准、自定义和库功能块的实例调用，包括条件调用、输入参数计算、输出赋值及IN_OUT。</li><li><strong>数值极值</strong>：已覆盖SINT、USINT、INT、UINT、DINT、UDINT、LINT、ULINT、REAL、LREAL的同型多输入MIN、MAX。</li><li><strong>位移处理</strong>：已覆盖BYTE、WORD、DWORD、LWORD的SHL、SHR、ROL、ROR指定调用形式，保留相应位宽。</li><li><strong>FOR循环</strong>：已支持的DINT固定和动态边界、正负步长，以及有限常量范围的INT循环；包括相应空循环和嵌套用法。</li><li><strong>其他循环控制</strong>：已支持的WHILE、REPEAT、EXIT、CONTINUE及提前RETURN，不擅自改成跨多个扫描周期执行。</li><li><strong>数组遍历</strong>：除了已支持的普通数组访问，还有按LOWER_BOUND、UPPER_BOUND遍历ARRAY[*]开数组的相应写法，循环维度和下标需要对应。</li><li><strong>已有梯形图转ST</strong>：读取支持的梯级和调用，保留变量、赋值和执行关系。</li></ul>
-<figure><img src="../../assets/products/cr-iec-converter/01-ld-1c07bd79.png" alt="ST与LD：串并联、自保持、故障联锁及定时器调用"><figcaption>ST与LD：串并联、自保持、故障联锁及定时器调用</figcaption></figure>
+<figure><img src="../../assets/products/cr-iec-converter/01-ld-1c07bd79.png" alt="ST与LD：串并联、自保持、故障联锁及定时器调用" width="2400" height="964" loading="lazy" decoding="async"><figcaption>ST与LD：串并联、自保持、故障联锁及定时器调用</figcaption></figure>
 <p>转换后可以沿梯级检查条件和输出，减少手工拆条件、搭支路、放置功能块和对应变量的工作。</p>
 <h2 id="fbd">FBD：条件与数据连接网络</h2>
 <p>支持以下网络、运算和调用：</p>
 <ul><li><strong>基本逻辑</strong>：BOOL赋值、AND、OR、XOR、NOT、相等与不等、嵌套条件、自保持和多输出。</li><li><strong>组合条件取反</strong>：按判断层次连接，例如OR之后再取反，条件来源可以顺着连接查看。</li><li><strong>条件分支</strong>：已覆盖二选一、IF/ELSIF、无ELSE、嵌套，以及分支内多次赋值和置位复位。</li><li><strong>选择块</strong>：适合直接选择数值的条件可用SEL表达；多路选择有相应MUX支持。</li><li><strong>CASE</strong>：已覆盖数值项、范围项、状态选择和无ELSE保持等情况。</li><li><strong>运算和数据</strong>：MOVE、算术、比较、MIN、MAX、LIMIT、ABS，以及已覆盖的位运算、移位、TIME、类型转换、结构体与数组访问。</li><li><strong>字符串函数</strong>：已有CONCAT、LEN、LEFT、RIGHT、MID、FIND、DELETE、INSERT、REPLACE等相应调用支持，按各函数的参数类型和长度处理。</li><li><strong>函数与FB调用</strong>：自定义与库调用、条件调用、参数计算和输出赋值；常用标准块包括定时器、边沿检测、计数器和置位复位块。</li><li><strong>控制流程</strong>：已有FOR、WHILE、REPEAT、EXIT、CONTINUE、RETURN的相应支持，按实际需要保留条件执行和流程连接。</li><li><strong>已有FBD转ST</strong>：保留网络内的变量、调用和执行关系。</li></ul>
-<figure><img src="../../assets/products/cr-iec-converter/02-fbd-2e1ed0d3.png" alt="ST与FBD：组合条件形成连续的逻辑网络"><figcaption>ST与FBD：组合条件形成连续的逻辑网络</figcaption></figure>
+<figure><img src="../../assets/products/cr-iec-converter/02-fbd-2e1ed0d3.png" alt="ST与FBD：组合条件形成连续的逻辑网络" width="2400" height="951" loading="lazy" decoding="async"><figcaption>ST与FBD：组合条件形成连续的逻辑网络</figcaption></figure>
 <p>输入、运算、调用和输出按网络连接，工程师可以顺着引脚检查信号来源，减少逐块放置和重新接线的工作。</p>
 <h2 id="cfc">CFC：连续计算、分支与反馈</h2>
 <p>支持以下数据连接和执行关系：</p>
 <ul><li><strong>连续计算</strong>：已支持的本地DINT计算链，前一级结果可以直接连接后一级。</li><li><strong>多路汇总</strong>：多条计算支路接到同一后续块，各路输入和结果来源保持对应。</li><li><strong>中间结果</strong>：结果既可以送给下游，也可以写入命名变量，方便调试和后续使用。</li><li><strong>条件和控制</strong>：支持相应IF/ELSIF/ELSE、CASE、选择运算及固定、递减、动态和嵌套FOR、WHILE、REPEAT、EXIT、CONTINUE、RETURN，保留执行关系。</li><li><strong>函数与FB调用</strong>：处理支持的自定义和库调用，保留参数类型、输入输出和调用条件。</li><li><strong>重复赋值</strong>：同一扫描里多次修改一个变量，保留各次赋值和读取的先后。</li><li><strong>反馈与保持</strong>：已覆盖反馈程序保留必要变量，区分上次保存值和本次计算结果。</li><li><strong>块与连接排列</strong>：结合前后连接、块尺寸和分支位置安排图面，保留执行编号与连线。</li><li><strong>已有CFC转ST</strong>：保留支持图形中的变量、连接和执行先后。</li></ul>
-<figure><img src="../../assets/products/cr-iec-converter/03-cfc-bd794722.png" alt="ST与CFC：两路计算直接连接汇总块，并保留中间变量"><figcaption>ST与CFC：两路计算直接连接汇总块，并保留中间变量</figcaption></figure>
+<figure><img src="../../assets/products/cr-iec-converter/03-cfc-bd794722.png" alt="ST与CFC：两路计算直接连接汇总块，并保留中间变量" width="2400" height="924" loading="lazy" decoding="async"><figcaption>ST与CFC：两路计算直接连接汇总块，并保留中间变量</figcaption></figure>
 <p>连续计算沿连线查看，中间结果留作调试观察，反馈按原来的顺序执行，减少重新整理计算链和中间变量的工作。</p>
 <p>CFC的画幅与图面组织还支持以下操作。CodeSys提供连续画幅和按页组织的编辑形式，两者都属于CFC：</p>
 <ul><li><strong>图面分配</strong>：按页面容量安排内容，简单程序可只占一页，内容增加后再使用后续页面。</li><li><strong>图面数量</strong>：可以明确指定多页，与自动分配分别使用。</li><li><strong>页内接线</strong>：已支持的本地DINT、BOOL连续计算可直接连接，同时保留需要观察的变量。</li><li><strong>跨页变量</strong>：前页写入、后页读取同一变量，保留类型、页归属和先算后用的顺序。</li><li><strong>跨页接线</strong>：已有相应图形连接的处理，已核对图形中包括未命名连接点的衔接方式。</li><li><strong>页面组织</strong>：相关块与输入尽量成组，页名和说明依据实际逻辑与输出确定，页面先后与执行关系对应。</li><li><strong>已有页面整理与转ST</strong>：原图关系和执行方式明确时，可按支持条件增页、删空页、移动已有组、拆页、合页和重新分配图面；支持已有多页程序转ST。</li></ul>
-<figure><img src="../../assets/products/cr-iec-converter/04-pcfc-dfef167e.png" alt="ST与CFC：按页组织的计算与变量连接"><figcaption>ST与CFC：按页组织的计算与变量连接</figcaption></figure>
+<figure><img src="../../assets/products/cr-iec-converter/04-pcfc-dfef167e.png" alt="ST与CFC：按页组织的计算与变量连接" width="2400" height="1225" loading="lazy" decoding="async"><figcaption>ST与CFC：按页组织的计算与变量连接</figcaption></figure>
 <p>图中两页通过同名变量衔接。转换时处理页面分配、页内接线和执行先后，减少手工搬块、补接关系和整理页序的工作。</p>
 <h2 id="sfc">SFC：步骤、转移与动作</h2>
 <p>状态程序生成SFC与已有SFC转ST，分别支持以下内容：</p>
 <ul><li><strong>状态程序生成步骤图</strong>：符合条件、由当前程序管理状态的CASE程序，可以转换为步骤、转移与动作。</li><li><strong>步骤名称</strong>：数字状态保留原值，枚举状态可以采用等待、运行、完成等对应名称，并保留类型与数值。</li><li><strong>初始化与保持</strong>：已有初始状态、无ELSE保持和空动作等相应处理。</li><li><strong>转移与返回</strong>：下一步明确时生成相应路径；可直接表达的工艺条件放在转移位置，实际返回和已支持默认处理也会保留。</li><li><strong>公共逻辑</strong>：CASE前后每扫描执行的公共程序，保持原先后和执行次数，不改成仅进入步骤时执行一次。</li><li><strong>步骤动作</strong>：可以采用SFC主流程配合ST Action的混合方式；已有图中的受支持图形动作、条件按相应方向处理。</li><li><strong>已有选择分支转ST</strong>：已有选择、汇合，以及多个条件同时成立时相应执行关系的支持。</li><li><strong>已有并行分支转ST</strong>：已有并行、汇合及与选择组合的相应用法，尚未完成的并行步骤继续保持。</li><li><strong>动作与时间</strong>：N、S、P、R、共享动作，以及SD、DS、SL、步骤状态和步骤时间等有相应支持，具体限定符与组合分别使用。</li><li><strong>控制与条件程序</strong>：初始化、复位、暂停、超时及转移条件程序已有相应处理，保留已支持的条件判断与变量变化。</li></ul>
-<figure><img src="../../assets/products/cr-iec-converter/05-sfc-b4f739de.png" alt="ST核心逻辑与SFC：选择、并行、动作及汇合对应"><figcaption>ST核心逻辑与SFC：选择、并行、动作及汇合对应</figcaption></figure>
+<figure><img src="../../assets/products/cr-iec-converter/05-sfc-b4f739de.png" alt="ST核心逻辑与SFC：选择、并行、动作及汇合对应" width="2100" height="1340" loading="lazy" decoding="async"><figcaption>ST核心逻辑与SFC：选择、并行、动作及汇合对应</figcaption></figure>
 <p>这组对照选用等待、送料、搅拌三个步骤。左侧的ST核心逻辑与右侧逐项对应：等待时选择执行或旁路，执行时同时进入送料和搅拌，两步分别执行A_Feed、A_Mix，两路完成后汇合返回。变量和动作按ST Expert规范命名。为便于阅读，左侧依据实际转换结果整理为流程示意，省略扫描管理和动作收尾代码，不是完整转换输出。</p>
 <h2 id="section-a1fabf88">混合编程与原图恢复</h2>
 <p>可以按项目要求选择纯图形或混合编程。混合编程保留必要的ST动作、方法等内容，并在结果中说明。涉及方法、属性等程序成员时，需要使用能够保留这些内容的工程文件格式。</p>

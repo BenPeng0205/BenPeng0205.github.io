@@ -52,7 +52,7 @@
       <!-- 导航左侧品牌控件：后续替换正式 Logo 时优先改这里。 -->
       <a class="brand" href="#top" aria-label="ControlRookie home">
         <span class="brand-logo" aria-hidden="true">
-          <img src="assets/images/brand/controlrookie-mark-latest.png" alt="">
+          <img src="assets/images/brand/controlrookie-mark-latest.png" srcset="assets/images/brand/controlrookie-mark-latest-120.webp" alt="">
         </span>
         <span>ControlRookie</span>
       </a>
@@ -116,7 +116,10 @@
         <div class="hero-inner">
           <!-- 首页照片控件：保留左侧位置，适配人脸朝右的个人照片。 -->
           <div class="portrait-frame" aria-label="ControlRookie portrait placeholder">
-            <img class="portrait-image" src="assets/images/brand/controlrookie-portrait.jpg" alt="ControlRookie portrait">
+            <img class="portrait-image" src="assets/images/brand/controlrookie-portrait.jpg"
+              srcset="assets/images/brand/controlrookie-portrait-480.webp 480w, assets/images/brand/controlrookie-portrait-800.webp 800w, assets/images/brand/controlrookie-portrait.jpg 1328w"
+              sizes="(max-width: 560px) min(calc(100vw - 40px), 320px), (max-width: 1040px) 360px, 390px"
+              fetchpriority="high" alt="ControlRookie portrait">
           </div>
 
           <!-- 首页主文案控件：ControlRookie 品牌名、定位句和愿景句。 -->
@@ -440,7 +443,7 @@
                   </div>
                 </div>
                 <figure class="product-cover-orb" aria-label="SyncBridge 产品封面">
-                  <img src="assets/images/products/syncbridge-cover.png" alt="SyncBridge 产品封面">
+                  <img src="assets/images/products/syncbridge-cover.png" loading="lazy" decoding="async" alt="SyncBridge 产品封面">
                 </figure>
               </a>
             </div>
@@ -464,7 +467,7 @@
           </div>
           <!-- 联系页品牌视觉卡：使用无白角伪影的 SVG 素材平衡右侧视觉重量。 -->
           <aside class="contact-visual-card" aria-label="ControlRookie brand mark">
-            <img src="assets/images/brand/controlrookie-logo-latest.png" alt="ControlRookie logo mark">
+            <img src="assets/images/brand/controlrookie-logo-latest.png" loading="lazy" decoding="async" srcset="assets/images/brand/controlrookie-logo-latest.webp" alt="ControlRookie logo mark">
           </aside>
           <div class="contact-link-stack">
             <!-- 联系页横向联系方式卡片 01：邮箱，保持单行展示。 -->
@@ -482,20 +485,20 @@
           <article class="contact-card qr-card contact-wechat-card" id="contact-wechat">
             <small data-i18n="contact.wechat.label">微信</small>
             <strong>PeaceAndBless</strong>
-            <img class="qr-slot" src="assets/images/contact/wechat-peaceandbless-qr.jpg" alt="PeaceAndBless WeChat QR code">
+            <img class="qr-slot" src="assets/images/contact/wechat-peaceandbless-qr.jpg" loading="lazy" decoding="async" alt="PeaceAndBless WeChat QR code">
           </article>
           <!-- 联系页二维码卡片 02：微信公众号 ControlRookie，仅用二维码承接，避免错误跳转。 -->
           <article class="contact-card qr-card contact-official-card">
             <small data-i18n="contact.official.label">公众号</small>
             <strong>ControlRookie</strong>
-            <img class="qr-slot" src="assets/images/contact/wechat-official-account-controlrookie-qr.jpg" alt="ControlRookie official account QR code">
+            <img class="qr-slot" src="assets/images/contact/wechat-official-account-controlrookie-qr.jpg" loading="lazy" decoding="async" alt="ControlRookie official account QR code">
           </article>
           <!-- 联系页二维码卡片 03：B站公开主页，二维码与卡片均可直达。 -->
           <a class="contact-card qr-card contact-bilibili-card" href="https://space.bilibili.com/171968915" target="_blank" rel="noreferrer">
             <small data-i18n="contact.bilibili.label">B站</small>
             <strong>ControlRookie</strong>
             <span class="qr-slot bilibili-qr-slot" role="img" aria-label="ControlRookie B站二维码">
-              <img src="assets/images/contact/bilibili-controlrookie-qr.jpg" alt="">
+              <img src="assets/images/contact/bilibili-controlrookie-qr.jpg" loading="lazy" decoding="async" alt="">
             </span>
           </a>
         </div>

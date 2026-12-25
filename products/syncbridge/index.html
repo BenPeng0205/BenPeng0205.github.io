@@ -31,7 +31,7 @@
     <header class="nav article-nav" aria-label="Article navigation">
       <a class="brand" href="../../index.html" aria-label="ControlRookie home">
         <span class="brand-logo" aria-hidden="true">
-          <img src="../../assets/images/brand/controlrookie-mark-latest.png" alt="">
+          <img src="../../assets/images/brand/controlrookie-mark-latest.png" srcset="../../assets/images/brand/controlrookie-mark-latest-120.webp" alt="">
         </span>
         <span>ControlRookie</span>
       </a>
@@ -102,18 +102,18 @@
 <p>所以，我做了 SyncBridge。</p>
 <p>它不是一个根据一句提示词自动接管整个项目的系统，而是一个轻量级的 IDE 内置插件。它几乎兼容所有基于 CODESYS 进行二次开发的 IDE，把 IDE 中受支持的工程对象按照与项目树完全一致的层级结构导出成 AI 和 Git 能读懂的 ST/XML 文件，让工程师先看清差异，再决定是否写回。</p>
 <p>我给它定下的原则只有三条：<strong>工程可读，差异可见，写回可控。</strong></p>
-<figure><img src="../../assets/products/syncbridge/00-syncbridge-product-overview.png" alt="SyncBridge 在 CODESYS IDE 中完成对象比较与受控写回"><figcaption>SyncBridge 在 CODESYS IDE 中完成对象比较与受控写回</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/00-syncbridge-product-overview.png" alt="SyncBridge 在 CODESYS IDE 中完成对象比较与受控写回" width="1672" height="941"><figcaption>SyncBridge 在 CODESYS IDE 中完成对象比较与受控写回</figcaption></figure>
 <p>*图 1：SyncBridge 直接嵌入 CODESYS IDE。工程师可以先查看对象列表和逐行代码差异，再决定具体对象的同步方向。*</p>
-<figure><img src="../../assets/products/syncbridge/01-ide-toolbar-entry.png" alt="SyncBridge 的六个 IDE 工具栏入口"><figcaption>SyncBridge 的六个 IDE 工具栏入口</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/01-ide-toolbar-entry.png" alt="SyncBridge 的六个 IDE 工具栏入口" width="1600" height="720" loading="lazy" decoding="async"><figcaption>SyncBridge 的六个 IDE 工具栏入口</figcaption></figure>
 <p>*图 2：六个正式工具栏入口。打开工程以后，设置目录、导出、比较、写回和编译诊断都可以从 IDE 内完成。*</p>
 <h2 id="ai-st">AI 可以写 ST，但我不希望它直接接管工程</h2>
 <p>最早一批自动化工程师在尝试把 AI 用于自动化变成工作过程中，最常见的办法是复制粘贴。</p>
-<figure><img src="../../assets/products/syncbridge/02-copy-vs-syncbridge.png" alt="复制粘贴与 SyncBridge 的工作方式对比"><figcaption>复制粘贴与 SyncBridge 的工作方式对比</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/02-copy-vs-syncbridge.png" alt="复制粘贴与 SyncBridge 的工作方式对比" width="1200" height="448" loading="lazy" decoding="async"><figcaption>复制粘贴与 SyncBridge 的工作方式对比</figcaption></figure>
 <p>*图 3：复制粘贴只搬运局部文本；SyncBridge 保留对象结构、比较基线和明确的写回方向。*</p>
 <p>从 IDE 复制一段 ST，交给 AI 修改，再把结果粘回去。代码短、对象少、只改一次时，这个办法确实能用。但工程一大，问题很快就出现了：</p>
 <ol><li>当代码块数量较大时，来回复制粘贴除了本身低效以外，还额外增加了出错的成本。</li><li>经过几轮 IDE 和 .st文件代码修改后，已经完全搞不清到底哪边才是最新的版本，比如 AI 在磁盘文件中增加了一个死区参数，而 IDE 里同时还有工程师刚完成的调整，此时谁覆盖谁，不能由工具猜，更不能在后台静默完成。工程师必须先看到两边的真实差异，才能判断下一步，否则极易造成正确代码被覆盖，这是不可以接受的！</li><li>通过有限的提示词和功能块局部代码，AI 看到的是一段文本，不是完整工程上下文，它既不知道这段代码在工程树中的位置，也不知道同名对象来自哪个版本，因此容易陷入不管怎么调都没法达到我们的期望。</li><li>2026年 CODESYS 官方在 PDE(Professional Developer Edition) 组件中就推出了 CODESYS V3.5 MCP，采用订阅形式，但高昂的定价让本就“囊中羞涩”的自动化工程师望而却步； Github 上也有个人开发者发布的 MCP 工具，但以原子功能居多，虽然能够完成自动化地获取代码和写回，但这类工具优化明显不足、缺少工程师级的工作流，使用过程中根据模型能力表现不一，除了慢以外、Token消耗也是个人使用者面临的实际问题，毕竟都是真金白银！</li></ol>
 <p>基于上述的问题，我需要的不是一个绕过工程师、根据一句提示词直接重建项目的系统，而是一座能够“安全可控”地连接 IDE、AI 和 Git 的桥梁。</p>
-<figure><img src="../../assets/products/syncbridge/02a-codesys-vscode-code-sync.png" alt="CODESYS IDE 与 VS Code 中同一份工程代码"><figcaption>CODESYS IDE 与 VS Code 中同一份工程代码</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/02a-codesys-vscode-code-sync.png" alt="CODESYS IDE 与 VS Code 中同一份工程代码" width="1230" height="1230" loading="lazy" decoding="async"><figcaption>CODESYS IDE 与 VS Code 中同一份工程代码</figcaption></figure>
 <p>*图 4：上方是 CODESYS IDE 中的工程对象，下方是 VS Code 中按工程树导出的磁盘文件。AI 和 Git 处理标准文件，工程师仍在 IDE 中掌握最终写回。*</p>
 <h2 id="ide">为什么它必须轻量，而且必须留在 IDE 里</h2>
 <p>虽然在 IT 领域，AI Coding 如今的能力、未来的潜力都令人震惊，因此鼓吹“哪种IT人员最有可能被淘汰”的论调和呼声一直很高。但在 OT、嵌入式这些领域，我坚信 AI Coding 还有很长的路要走、很多的问题要解决，这些问题可能不简简单单是技术问题。</p>
@@ -125,16 +125,16 @@
 <p>CODESYS 工程师并不陌生“先比较，再决定怎么处理”。“工程比较” 这个功能本身就是一种很成熟的工程习惯：先把差异列出来，定位到对象和代码行，再判断哪一侧是正确来源。</p>
 <p>SyncBridge 沿用的就是这套思路。</p>
 <ol><li>先确定工程对应的同步目录。</li><li>从 IDE 导出受支持的工程对象，建立基线。</li><li>让 AI 或 Git 只处理磁盘中的 ST/XML 文件。</li><li>回到 IDE 扫描磁盘与工程之间的差异。</li><li>查看具体对象和具体代码行。</li><li>由工程师确认修改方向。</li><li>只把确认过的对象写回 IDE。</li><li>保存、编译、再次比较，并继续仿真或真机验证。</li></ol>
-<figure><img src="../../assets/products/syncbridge/03-complete-workflow.png" alt="SyncBridge 完整协作闭环"><figcaption>SyncBridge 完整协作闭环</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/03-complete-workflow.png" alt="SyncBridge 完整协作闭环" width="1200" height="510" loading="lazy" decoding="async"><figcaption>SyncBridge 完整协作闭环</figcaption></figure>
 <p>*图 5：AI 和 Git 处理标准文件；真正写回工程之前，必须经过 Compare 和工程师确认。*</p>
 <p>这套流程看起来没有“全自动”那么激进，但它更符合我对工业软件的理解：<strong>效率应该建立在可判断、可停止、可复核的基础上。</strong></p>
 <h2 id="compare">Compare 才是整个产品的核心</h2>
 <p>SyncBridge 真正重要的，不是“能不能把代码写回 IDE”，而是工程师在写回以前能不能清楚知道将要发生什么。</p>
 <p>Compare 会把内容不同、只存在于 IDE、只存在于磁盘以及移动关系集中列出来。工程师可以先在对象列表中确认范围，再进入代码差异窗口逐行检查。</p>
-<figure><img src="../../assets/products/syncbridge/04-real-compare.png" alt="SyncBridge Compare 对象列表"><figcaption>SyncBridge Compare 对象列表</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/04-real-compare.png" alt="SyncBridge Compare 对象列表" width="900" height="700" loading="lazy" decoding="async"><figcaption>SyncBridge Compare 对象列表</figcaption></figure>
 <p>*图 6：Compare 先把差异对象集中列出。推荐选择只是检查起点，最终方向仍由工程师确认。*</p>
 <p>比较过程中，换行符、BOM 等传输格式差异会被过滤，避免工程师被无意义噪声淹没。真正需要关注的是对象是否新增、删除或移动，变量和实现代码具体改了什么。</p>
-<figure><img src="../../assets/products/syncbridge/05-real-diff.png" alt="SyncBridge 逐行代码差异"><figcaption>SyncBridge 逐行代码差异</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/05-real-diff.png" alt="SyncBridge 逐行代码差异" width="2078" height="1279" loading="lazy" decoding="async"><figcaption>SyncBridge 逐行代码差异</figcaption></figure>
 <p>*图 7：左侧是 IDE 对象，右侧是磁盘文件。工程师能够看到新增参数和逻辑修改，再决定单项写回方向。*</p>
 <p>Compare 本身只读。即使已经完成扫描和勾选，只要工程师没有执行方向明确的写入动作，两边内容都不会被修改。遇到不确定的差异，最合理的操作不是“试试看”，而是关闭窗口，先把来源查清楚。</p>
 <h2 id="syncbridge-mcp-cli">SyncBridge 与完全自动化 MCP、CLI 的区别</h2>
@@ -163,14 +163,14 @@
 <h2 id="git">Git 让自动化工程代码真正成为可管理资产</h2>
 <p>过去很多自动化工程的版本管理，实际还是“工程文件加日期”和“最终版、最终版2”。这种方式可以保存文件，却很难回答三个问题：谁改了什么、为什么改、能不能准确退回去。</p>
 <p>SyncBridge 导出的 ST/XML 文件可以直接进入 Git。提交记录能够保留修改时间、变更内容和说明；分支可以承载试验方案；代码审查可以围绕具体行展开。算法、功能块、工艺逻辑和标准框架，也能逐步从一次性的项目代码变成可复用的工程资产。</p>
-<figure><img src="../../assets/products/syncbridge/06-git-asset-management.png" alt="从工程代码到 Git 资产"><figcaption>从工程代码到 Git 资产</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/06-git-asset-management.png" alt="从工程代码到 Git 资产" width="1200" height="566" loading="lazy" decoding="async"><figcaption>从工程代码到 Git 资产</figcaption></figure>
 <p>*图 8：SyncBridge 负责建立可读文件和受控写回通道，Git 负责版本历史，AI 负责辅助分析与修改。*</p>
 <p>这也是我认为 SyncBridge 长期价值更大的地方。它不只是把一段代码拿给 AI，而是让自动化工程更自然地进入 IT 工程师已经验证多年的版本管理和协作方式。</p>
 <h2 id="section-f5935bfb">为了避免错误写回，我主动限制了什么</h2>
 <p>工业工具不能只写“支持什么”，也必须说清楚“不会自动做什么”。</p>
 <p>Export 会先在临时区域完成整体导出和检查，全部成功后才更新正式同步文件。失败或取消时，不会把半完成结果当成新的正式基线。</p>
 <p>Import 之前会检查工作区身份、版本和 ST 结构，并为写回过程保留备份。它只处理工程师确认过的对象，不会在后台自动 Import，也不会绕过 Compare 替工程师猜测覆盖方向。</p>
-<figure><img src="../../assets/products/syncbridge/07-ai-report.png" alt="SyncBridge AI Report 结果"><figcaption>SyncBridge AI Report 结果</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/07-ai-report.png" alt="SyncBridge AI Report 结果" width="1200" height="600" loading="lazy" decoding="async"><figcaption>SyncBridge AI Report 结果</figcaption></figure>
 <p>*图 9：AI Report 调用 IDE 编译并输出错误、警告和位置。它是诊断入口，不是逻辑正确证明。*</p>
 <p>SyncBridge 也不承诺支持所有硬件节点、设备 XML 和第三方对象。<code>Config</code> 中的非 ST 对象同步默认关闭，只有确认对象类型和项目需求后才应启用。</p>
 <p>这些限制并不是功能缺失，而是产品边界。AI 可以提高分析和编写效率，工具可以减少搬运和同步错误，但业务逻辑、库依赖、设备行为和现场结果仍然属于工程师的责任范围。</p>
@@ -187,7 +187,7 @@
 <h2 id="section-9d0b365b">写在最后</h2>
 <p>SyncBridge 还有很多值得继续打磨的地方。我希望大家能够喜欢这个工具，也希望它能真正融入自动化工程师原本熟悉的开发习惯，而不是增加新的使用负担。</p>
 <p>如果你已经在使用 SyncBridge，欢迎把实际使用中遇到的问题、不顺手的地方以及希望增加的能力告诉我。每一条来自真实工程的反馈，都会帮助我在下一阶段的迭代和升级中把它做得更稳定、更实用。</p>
-<figure><img src="../../assets/products/syncbridge/08-controlrookie-contact.png" alt="ControlRookie 联系方式"><figcaption>ControlRookie 联系方式</figcaption></figure>
+<figure><img src="../../assets/products/syncbridge/08-controlrookie-contact.png" alt="ControlRookie 联系方式" width="1877" height="518" loading="lazy" decoding="async"><figcaption>ControlRookie 联系方式</figcaption></figure>
 <p>*微信：PeaceAndBless｜公众号：ControlRookie｜邮箱：ben_peng0205@hotmail.com｜CSDN：ControlRookie 技术博客*</p>
             </div>
             
