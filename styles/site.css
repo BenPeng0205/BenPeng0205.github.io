@@ -1258,7 +1258,6 @@
       gap: 6px;
       margin-left: 15px;
       padding-left: 10px;
-      border-left: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .article-index-tree a {
@@ -3301,20 +3300,19 @@
 
     .contact-cooperation small {
       display: inline-flex;
+      max-width: 100%;
       align-items: center;
-      gap: 10px;
-      color: var(--fg);
-      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 5px;
+      background: #4c4c4c;
+      color: #fff;
+      font-size: 16px;
       font-weight: 600;
       line-height: 1.35;
     }
 
     .contact-cooperation-mark {
-      width: 8px;
-      height: 8px;
-      box-sizing: border-box;
-      border: 2px solid var(--brand-blue);
-      background: transparent;
+      display: none;
     }
 
     .contact-cooperation p {
@@ -4940,4 +4938,147 @@
         scroll-behavior: auto !important;
         transition-duration: 1ms !important;
       }
+    }
+
+    /* 已确认的知识库索引。与正文目录分开，保留系列和阅读页样式。 */
+    .article-hub .article-index-panel {
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .article-hub .article-index-head strong {
+      margin-bottom: 11px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .article-hub .article-index-tree { gap: 9px; }
+
+    .article-hub .article-tree-children {
+      gap: 3px;
+      margin-inline-start: 14px;
+      padding-inline-start: 0;
+    }
+
+    .article-hub .article-index-tree :is(summary, a) {
+      min-height: 34px;
+      padding: 5px 8px;
+      grid-template-columns: 9px minmax(0, 1fr) auto;
+      gap: 7px;
+      border-radius: 5px;
+      line-height: 1.44;
+    }
+
+    .article-hub .article-index-tree summary::before,
+    .article-hub .article-index-tree details[open] > summary::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(-45deg);
+    }
+
+    .article-hub .article-index-tree details[open] > summary::before {
+      transform: translateY(-1px) rotate(45deg);
+    }
+
+    .article-hub .article-tree-group > summary { font-size: 13px; font-weight: 600; }
+    .article-hub .article-index-tree a::before { width: 3px; height: 3px; }
+    .article-hub .article-index-tree a.active::before { width: 4px; height: 4px; }
+    .article-hub .article-index-tree em { color: var(--muted); }
+    /* 篇目沿用展开项的标记列，确保同层标题左对齐。 */
+    #articles .article-tree-node > .article-tree-children > a[title]::before {
+      visibility: hidden;
+    }
+
+    #articles .article-tree-node > .article-tree-children > a[title] > em {
+      display: none;
+    }
+
+    #articles .article-tree-node > .article-tree-children > a[title] > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .article-hub .article-index-tree :is(summary, a):hover {
+      background: var(--surface-subtle);
+      color: var(--fg);
+    }
+
+    .article-hub :is(.article-index-tree a.active, .article-tree-selected > summary) {
+      background: var(--surface-subtle);
+      color: var(--link);
+      font-weight: 600;
+    }
+
+    @media (min-width: 1041px) {
+      .article-hub .article-index-panel {
+        position: sticky;
+        top: calc(var(--nav-height) + 22px);
+        min-height: 0;
+        max-height: calc(100dvh - var(--nav-height) - 44px);
+        overflow: auto;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .article-hub .content-index-toggle[aria-expanded="true"] { background: var(--surface-subtle); }
+      .article-hub .article-index-tree :is(a, summary) { min-height: 38px; }
+    }
+
+    /* 产品、资源和联系卡片沿用原布局，用原位描边体现交互。 */
+    :is(.article-hub .article-index-tree a, .article-hub .article-index-tree summary,
+        .product-console-card, .work-card, .contact-card):focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    :is(.product-console-card, .work-card, a.contact-card) {
+      transition: transform 180ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    :is(.product-console-card, .work-card, a.contact-card):hover {
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .info-card.product-console-card { border-color: var(--line); }
+    .product-console-card .product-console-main small,
+    .product-version-pills span {
+      min-height: 24px;
+      padding-inline: 8px;
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .product-version-pills span { min-height: 28px; }
+    .product-console-card p { color: var(--muted); }
+    .product-console-footer { border-color: var(--line); gap: 10px; padding-top: 12px; }
+    .product-console-cta { text-decoration: none; }
+    .product-console-card:is(:hover, :focus-visible) .product-console-cta {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .resource-card-grid .work-content { grid-template-rows: auto auto 1fr; align-content: start; row-gap: 11px; }
+    .resource-card-grid .work-title { font-weight: 600; line-height: 1.28; }
+    .resource-card-grid .work-meta { font-size: 13px; line-height: 1.54; }
+    .resource-card-grid .work-card:hover .work-title { color: var(--link); }
+
+    .contact-statement h2 { line-height: 1.16; }
+    .contact-statement-rule::before { top: -1px; height: 3px; width: 48px; }
+    .contact-card small { color: var(--muted); line-height: 1.35; }
+    .contact-card span { line-height: 1.55; }
+    a.contact-card::after { border-color: transparent; background: transparent; }
+    a.contact-card:hover::after { transform: none; border-color: var(--line); background: var(--surface); }
+
+    @media (prefers-reduced-motion: reduce) {
+      :is(.article-hub .article-index-tree a, .article-hub .article-index-tree summary,
+          .product-console-card, .work-card, a.contact-card) { transition: none; }
     }
