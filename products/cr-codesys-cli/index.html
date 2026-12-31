@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cr-codesys-cli：让 AI 全面接管 CODESYS 的最后一块拼图 | ControlRookie</title>
+  <meta name="description" content="cr-codesys-cli 让 AI 直接在 CODESYS IDE 里做工程。文章介绍写前核对、原生执行、编译保存与读回验收，以及离线并行构建、工程组态、库、报警、配方和 Visualization。">
+  <meta name="author" content="ControlRookie">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d1d1f">
+  <link rel="canonical" href="https://benpeng0205.github.io/products/cr-codesys-cli/">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ControlRookie">
+  <meta property="og:title" content="cr-codesys-cli：让 AI 全面接管 CODESYS 的最后一块拼图">
+  <meta property="og:description" content="cr-codesys-cli 让 AI 直接在 CODESYS IDE 里做工程。文章介绍写前核对、原生执行、编译保存与读回验收，以及离线并行构建、工程组态、库、报警、配方和 Visualization。">
+  <meta property="og:url" content="https://benpeng0205.github.io/products/cr-codesys-cli/">
+  <meta property="og:image" content="https://benpeng0205.github.io/assets/products/cr-codesys-cli/cli-product-cover-line-art.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="cr-codesys-cli：让 AI 全面接管 CODESYS 的最后一块拼图">
+  <meta name="twitter:description" content="cr-codesys-cli 让 AI 直接在 CODESYS IDE 里做工程。文章介绍写前核对、原生执行、编译保存与读回验收，以及离线并行构建、工程组态、库、报警、配方和 Visualization。">
+  <meta name="twitter:image" content="https://benpeng0205.github.io/assets/products/cr-codesys-cli/cli-product-cover-line-art.png">
+  <link rel="stylesheet" href="../../styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#article">跳到文章正文</a>
+  <div class="site-shell">
+    <header class="nav article-nav" aria-label="Article navigation">
+      <a class="brand" href="../../index.html" aria-label="ControlRookie home">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="../../assets/images/brand/controlrookie-mark-latest.png" srcset="../../assets/images/brand/controlrookie-mark-latest-120.webp" alt="">
+        </span>
+        <span>ControlRookie</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../../index.html#about">关于我</a>
+        <a href="../../index.html#articles">文章</a>
+        <a href="../../index.html#products">产品</a>
+        <a href="../../index.html#works">资源</a>
+        <a href="../../index.html#contact">联系</a>
+      </nav>
+      <div class="nav-actions article-nav-actions">
+        <div class="search-shell article-search-shell article-mobile-control" id="articleSearchShell">
+          <button class="search-icon" id="articleSearchButton" type="button" aria-label="搜索" aria-expanded="false" aria-controls="articleSearchPanel">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Zm5.2-2.1 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <input class="search-input" id="articleSiteSearch" type="search" placeholder="搜索文章、资源、产品" autocomplete="off" aria-label="搜索文章、资源、产品">
+        </div>
+        <button class="lang-toggle article-lang-toggle article-mobile-control" id="articleLangToggle" type="button" aria-label="Switch navigation to English">EN</button>
+        <button class="mobile-menu-toggle article-mobile-menu-toggle article-mobile-control" id="articleMobileMenuToggle" type="button" aria-label="打开主菜单" aria-expanded="false" aria-controls="articleMobileMenuPanel">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="article-back" href="../../index.html#products">返回产品</a>
+      </div>
+      <div class="search-panel article-search-panel" id="articleSearchPanel" aria-label="文章页搜索结果" role="region" hidden inert></div>
+      <nav class="mobile-menu-panel article-mobile-menu-panel" id="articleMobileMenuPanel" aria-label="文章移动主导航" hidden>
+        <a class="article-menu-back" href="../../index.html#products">返回产品</a>
+        <a href="../../index.html#about" data-article-nav>关于我</a>
+        <a href="../../index.html#articles" data-article-nav>文章</a>
+        <a href="../../index.html#products" data-article-nav>产品</a>
+        <a href="../../index.html#works" data-article-nav>资源</a>
+        <a href="../../index.html#contact" data-article-nav>联系</a>
+      </nav>
+    </header>
+
+    <main id="article" class="article-page">
+      <article class="article-shell">
+        <div class="article-layout">
+          <nav class="article-breadcrumb" id="article-top" aria-label="产品路径"><a href="../../index.html#products">产品中心</a><span>/</span><a href="../../index.html#products">CODESYS Agent</a><span>/</span><a href="../../index.html#products">AI工具</a><span>/</span><span>cr-codesys-cli</span></nav>
+          <header class="article-hero">
+            <h1>cr-codesys-cli：让 AI 全面接管 CODESYS 的最后一块拼图</h1>
+            <div class="article-meta">
+              <span>2026-12-31</span>
+              <span>约 11 分钟阅读</span>
+              <span>产品介绍</span>
+            </div>
+            <p class="article-summary">cr-codesys-cli 让 AI 直接在 CODESYS IDE 里做工程。文章介绍写前核对、原生执行、编译保存与读回验收，以及离线并行构建、工程组态、库、报警、配方和 Visualization。</p>
+          </header>
+          <aside class="article-toc" aria-label="文章目录">
+            <button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="articleTocBody">
+              <span>文章目录</span>
+              <em aria-hidden="true">+</em>
+            </button>
+            <div class="article-toc-body" id="articleTocBody">
+              <strong>目录</strong>
+              <ol><li><a href="#harness">这套工程 Harness 到底管什么？</a></li><li><a href="#cr-codesys-cli">cr-codesys-cli 的差异化能力</a></li><li><a href="#cr-codesys-cli-2">cr-codesys-cli 的其他能力</a></li><li><a href="#section-dca32cb8">给它一件你自己会验收的事</a></li></ol>
+            </div>
+          </aside>
+          <div class="article-main">
+            <div class="article-content">
+              <figure><img class="article-cover" src="../../assets/products/cr-codesys-cli/cli-product-cover-line-art.png" alt="cr-codesys-cli：让 AI 全面接管 CODESYS 的最后一块拼图" fetchpriority="high" decoding="async"></figure><p>之前在发 cr-iec-converter 的视频时，有眼尖的小伙伴看出了端倪，私信问我，AI是如何把这些图形化程序写回工程的？今天就给大家揭晓答案，就是我整个CODESYS AI工具中最后一块、也是最重要的一块拼图 cr-codesys-cli —— 一个全闭环的工程级 CLI！</p>
+<p>回到 2026 年春节放假期间，OpenClaw 还如日中天，Cursor、Cline、Copilot 的余温还在，Qoder 和 Trae 还是“小趴菜”，我还不知道 DSH 和 Hermes 是什么，Codex 和 Claude Code 也根本不敢奢求。那时免费 Token 还容易白嫖，OpenCode 作为我的主力工具扛了将近 4 个月……早在那段时期，GitHub 上当时仅有的两个 CODESYS MCP 工具我就已经“尝过鲜”了，所以确实可以厚着脸皮地说，我是看着这两个仓库的 star 数和 fork 数一步一步增长起来的，当然还有它们的issues数……尤其是在那么早的阶段，它们确实为 CODESYS 接入 AI 打下了坚实的开源基础。在此也给作者致以崇高的 Respect！</p>
+<p>依稀记得我发布 SyncBridge 的时候，好几个小伙伴私信跟我聊，说手上已经有完全自动化闭环的 MCP 了，根本不需要“半闭环、半手动”的工具。我猜大概率跟这两个仓库有关，也猜他们对我说的工程 Harness 还没什么概念，或者压根就没有太多需求。我在 SyncBridge 的文章里专门写了一节，叫《AI 可以写 ST，但我不希望它直接接管工程》。这话是我“吃过亏、踩过坑”后发自内心说的。那会儿我拿到个 MCP 就敢让 AI “大刀阔斧”地干，最后工程丢了，IDE 想重装还装不上，就差重装系统了。所以 SyncBridge 把最后一步留在工程师手里。“<strong>工程可读，差异可见，写回可控</strong>”，这是我给 SyncBridge 定下的三条原则。</p>
+<p>现在我做了 <strong>cr-codesys-cli</strong>，它的操作颗粒度可能是你见过的 CODESYS 工具里最细的，能覆盖你想得到的绝大多数工程操作。从实现上看，CLI 和 MCP 都是调用接口。了解 ScriptEngine 和 Scripting 的朋友应该很清楚这一点。但是为什么这一次我敢？因为以前我根本无法把控或者得随时盯住的那些事，现在有了一套足够扎实的 <strong>工程 Harness</strong>——一套能实际执行的工程约束。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-product-engineering-flow.png" alt="工程 Harness 从写前比较到原生执行、读回验收，保留恢复依据" width="1600" height="652"></figure>
+<h2 id="harness">这套工程 Harness 到底管什么？</h2>
+<ol><li><strong>先认准手上这份工程。</strong> 要换设备，先用本机仓库对上型号、版本和挂载位置。要改已有画面，先对上画面路径、控件 ID 和原值。支持预览的操作先列清准备改什么，真正下手前再查一次。你在预览之后又改了工程，旧计划和当前值对不上，这次写入就停在那儿。</li><li><strong>把改一处牵出来的事一起核对。</strong> 改 Modbus 通道布局，要查原来接好的变量还对不对。给一个被 Frame 和 Tabs 共用的画面加输入，两个调用点都要跟着配。如果漏改调用点，CLI 会在写入前指出父画面和控件 ID。</li><li><strong>一批改动放在同一次 IDE 会话。</strong> 组态、程序、任务各自做完留结果，由整批统一编译和保存。如果这批操作失败，就停在出问题的步骤。已经打开的工程也有明确的会话归属。同一个工程或共用同一个输出目录时会拦住冲突，彼此独立的离线工程才会按本机资格并行。</li><li><strong>写进去的东西要读回来，出问题要知道从哪里接手。</strong> 有风险的改动按对应流程保留原件、留备份，或先在副本上做。编译通过后，再对照实际对象、参数和引用，必要时关掉工程重新打开。碰上保存结果不明，回执会指出需要核对的状态。工程师最后拿到的是能打开的工程、改动前后的差异、验证结果和恢复依据。</li></ol>
+<p>说白了，我把以前要自己盯的关卡，做成了工具实际会执行的检查。我交给 AI 的是一份说清楚目标、可改范围和验收条件的计划。以前要在 IDE 里跟着点的那些步骤，现在可以让这套流程接着做，最后我看工程和结果。</p>
+<h2 id="cr-codesys-cli">cr-codesys-cli 的差异化能力</h2>
+<h3 id="1">1. 支持最多五份离线工程同时构建</h3>
+<p><strong>痛点</strong>：我有一个项目在跑长任务，一直占着 MCP 的工程会话。这时候我想同时开发或修改另一个工程，MCP 却提示进程被另一个项目占用，任务卡住了！我只能等上一个长任务完成，再开始下一个工程。</p>
+<p><strong>能力覆盖</strong>：大白话说，cr-codesys-cli 最多能开五个独立的 IDE，让五份离线工程同时构建！它会按工程返回构建结果，拦截同工程和共享输出的争用，自动回收已确认失效的占用。实际并行数取决于你的 PC 配置和可用资源。对习惯把多份工程分开规划、并行推进的工程师来说，效率直接拉满！</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-parallel.png" alt="五份离线工程各用一个 IDE 并行构建" width="1560" height="475" loading="lazy" decoding="async"></figure>
+<h3 id="2">2. 支持项目树节点的查询和编辑</h3>
+<p>我希望真正解放双手，把硬件组态和配置需求直接写进提示词，让工具像工程师一样去配置主站、从站、通道、驱动器和轴。cr-codesys-cli 支持查询完整项目树，以及编辑下列类型中受支持的节点。Application Composer 另有查询入口。</p>
+<ul><li><strong>设备与参数</strong>：添加或更新设备及总线主从站、添加和插入模块、移除或改名设备、启停设备、受控更换兼容设备、批量读写受支持的设备参数。</li><li><strong>总线与 I/O</strong>：绑定 PLC 变量、读回和迁移 I/O 映射、批量增删 Modbus 通道、修改地址及受支持的布局、扩缩数组、配置 EtherCAT 主从站和任务、增删改启动 SDO、只读核对 PDO、基础组态 PROFINET 和 EtherNet/IP。</li><li><strong>驱动与运动</strong>：添加受支持的驱动器，创建真实轴、虚拟轴和编码器轴，修改轴参数，核对轴组（AxisGroup）的轴映射、规划任务和运动学参数，创建和编辑 CAM，创建和同步 CNC 程序。</li><li><strong>文件夹与程序对象</strong>：创建工程文件夹，管理程序、功能块、函数、GVL 和 DUT，对受支持的对象执行改名、移动和删除，读写 ST，原生导入和重导 LD、FBD、SFC、CFC 及分页 CFC，核对图形注释、端子和连线。</li><li><strong>任务配置</strong>：创建和调整受支持的任务、设置周期、优先级和看门狗、配置程序调用顺序和总线任务绑定。</li><li><strong>符号与持久变量</strong>：创建符号配置、选择发布变量、设置读或读写权限及受支持的 OPC UA 特性、检查和配置 RETAIN 及 PERSISTENT 声明、导入和导出受支持的持久变量数据。</li><li><strong>应用配套节点</strong>：增删库引用、配置原生报警、创建和维护配方、编辑 Visualization 画面和控件、管理图片池和文本表。</li></ul>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-device-io.png" alt="CODESYS 项目树中 CLI 支持操作的设备、I/O、运动、程序、任务、符号和应用节点" width="1560" height="734" loading="lazy" decoding="async"></figure>
+<h3 id="3">3. 支持库管理器全方位管理</h3>
+<p>实际项目中，有人不做工程归档，只发一个压缩包，有人甚至就发一个 <code>.project</code> 文件。结果一打开就弹窗，一编译就报错。碰上这种情况，不知道怎么处理的工程师绝不占少数。光是看到库管理器里的占位符就头大的，也大有人在。cr-codesys-cli 想省掉的就是这些活儿，让工程打开后，库引用能自动处理！</p>
+<p><strong>能力覆盖</strong>：增删工程库引用、下载库、调整固定版本、查看占位符默认指向和实际生效版本、设置或清除重定向、核对命名空间和加载来源、追踪直接和间接依赖、按权限安装和更新库、卸载符合条件的旧库。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-library-resolution.png" alt="从工程占位符追到实际生效版本、文件来源和间接依赖" width="1560" height="425" loading="lazy" decoding="async"></figure>
+<h3 id="4">4. 支持报警管理器全自动配置</h3>
+<p>报警系统一直是自动化平台的重要组成部分。很多行业和企业的工程师仍会选用支持 CODESYS Visualization 运行时的触摸屏来开发 HMI。这时，他们通常会用 Alarm Manager 报警管理器做组态。cr-codesys-cli 支持细粒度的报警管理器操作，可以按需求批量配置报警，省去逐条录入的工作。</p>
+<p><strong>能力覆盖</strong>：创建原生报警组、设置受支持的报警类型、配置阈值、消息和确认规则、关联历史归档、配置报警表和报警条、配置趋势采样和画面、读取报警的触发、解除和确认记录。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-alarm.png" alt="Alarm Manager 报警配置表与工业触摸屏上的实时报警示例" width="1480" height="652" loading="lazy" decoding="async"></figure>
+<h3 id="5">5. 支持配方管理器全自动配置</h3>
+<p>配方系统和报警系统一样，也是自动化平台的重要组成部分。CODESYS 提供了 Recipe Manager 配方管理器，用于配置配方。绝大多数工程师仍然习惯用离散变量组织参数，把变量逐个加到配方管理器里。可想而知，大型工程里成百上千个变量要一个个录入，工作量大，还容易出错。cr-codesys-cli 可以让 AI 根据需求判断哪些参数要进配方，再批量写入配方管理器。</p>
+<p><strong>能力覆盖</strong>：创建配方管理器、增删配方定义、增删配方和变量、设置配方值和存储选项、比对新旧字段和类型、迁移符合规则的旧值、重开工程读回核对。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-recipes.png" alt="Recipe Manager 配置表与工业触摸屏上的配方管理示例" width="1480" height="652" loading="lazy" decoding="async"></figure>
+<h3 id="6-visualization">6. 支持原生 Visualization</h3>
+<p>有些行业的工程师会用支持 Visualization Runtime 的触摸屏来开发 HMI。我自己想做个简单的操作界面时，用 WebVisu 也 OK。cr-codesys-cli 让 AI 直接操作原生可视化画面，帮我创建画面、调整视觉样式、设计布局、绑定变量、封装面板和调用对话框。已有画面也能按路径和控件 ID 查找、修改、复制和删除控件，还能调整控件层级。</p>
+<p><strong>能力覆盖</strong></p>
+<ul><li><strong>控件属性</strong>：位置、尺寸、层级、对齐、字体、文本布局、填充、边框、圆角、透明度、主题样式、图片池和文本表。</li><li><strong>变量与动态显示</strong>：绑定 PLC 变量、结构体成员或读取表达式，配置动态颜色、显隐、闪烁、移动和旋转。输入控件可把值写回可写变量。</li><li><strong>事件与动作</strong>：支持点击、按下和释放。可配置点动和 BOOL 翻转、文本和数值输入、数值限值、下拉和表格选择、切页、打开和关闭对话框、报警确认、趋势时间选择及配方操作。</li><li><strong>画面接口与复用</strong>：识别、创建和修改 <code>VAR_INPUT</code>、<code>VAR_OUTPUT</code>、<code>VAR_IN_OUT</code> 接口声明，同步更新调用点的实参。Frame 和 Tabs 通过 <code>VAR_INPUT</code> 接收参数、通过 <code>VAR_IN_OUT</code> 写回各自绑定的变量。Dialog 通过 <code>VAR_OUTPUT</code> 回传结果，可配置为确认才写回。</li><li><strong>Visualization Manager</strong>：选择已安装的控件主题样式，配置启动画面、客户端尺寸、缩放、抗锯齿、半透明绘图和动画叠加选项。</li><li><strong>WebVisu</strong>：创建和配置多个浏览器入口，设置网页名、启动画面、默认入口、刷新周期及显示缩放，生成离线启动应用和可视化资源。</li></ul>
+<p>具体属性、绑定和动作以控件类型与运行目标支持的范围为准。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-visualization.png" alt="CODESYS IDE 代码与 WebVisu 画面通过变量绑定读取实际值和写回设定值" width="1560" height="605" loading="lazy" decoding="async"></figure>
+<h3 id="7-library">7. 支持 .library 工程全自动封装</h3>
+<p>并不是所有工程师每天都跟 <code>.project</code> 打交道。做公司标准库、工艺库时，还得跟 <code>.library</code> 打交道，把常用功能块封装起来，供其他项目直接引用。自己编译通过是一回事，同事拿到手装不装得上、依赖齐不齐、能不能查到用法，才决定这个库好不好交付。CLI 支持 <code>.library</code> 原生库工程从开发到交付的流程。</p>
+<p><strong>能力覆盖</strong>：创建和维护库工程、编辑库对象和元数据、管理依赖、检查和编译、封装编译库、输出随库文档。交付前还可以在独立的 <code>.project</code> 里安装、引用和编译，核对库能否被正常使用。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-library.png" alt="从原生 library 工程编译封装，再到独立工程安装和引用" width="1560" height="425" loading="lazy" decoding="async"></figure>
+<h3 id="8">8. 支持在“无头”和“有头”两种模式间灵活切换</h3>
+<p>所谓“无头”模式，就是 AI 操作时，IDE 在后台运行。有头模式则会显示 IDE 窗口，让我直接看到操作过程。</p>
+<p>在实际使用中，我最烦 IDE 窗口和弹窗抢到前台，或者有任务跟我抢鼠标，这绝对是下下策！所以，<strong>日常推荐用默认无头模式</strong>。批量构建、回归和脚本任务在后台跑，结果看回执。无头模式可以减少 IDE 窗口和常规交互弹窗对桌面的打扰。碰到需要确认的版本升级或缺库问题，仍要先处理对应的工程或环境问题。</p>
+<p>可之前录视频时，有小伙伴私信我说：“你的 AI 操作过程完全看不到，没有别人那种全程可见的视觉冲击力。”我认同这个建议，也感谢这位小伙伴提出来！所以我开发了<strong>有头模式，可以启动可见 IDE，也可以零点击接入已经打开的目标工程</strong>。用户能直观看到 CLI 在同一会话里修改、编译和保存，调试和录屏可以一气呵成。接入已有窗口时，任务结束后原窗口继续保留。</p>
+<figure><img src="../../assets/products/cr-codesys-cli/cli-highlight-ide-modes.png" alt="日常无头批跑，调试录屏时在同一个可见 IDE 会话里连续操作" width="1560" height="469" loading="lazy" decoding="async"></figure>
+<h2 id="cr-codesys-cli-2">cr-codesys-cli 的其他能力</h2>
+<div class="article-table-wrap"><table>
+<thead><tr><th>工程任务</th><th>CLI 能做到什么</th></tr></thead>
+<tbody>
+<tr><td><strong>新建工程、改造旧工程</strong></td><td><strong>痛点</strong>：设备、库、程序和任务都要配，一次改多处容易漏项，出错后也难找回原设置。<br><strong>解决方案</strong>：配置设备、库、程序和任务、核对对象和原值、编译、保存、读回、交回差异和恢复依据。</td></tr>
+<tr><td><strong>设备仓库与厂商适配</strong></td><td><strong>痛点</strong>：同系列设备的型号、描述文件和版本容易混，用错版本可能挂不上模块。<br><strong>解决方案</strong>：核对本机设备型号、描述文件和版本、按厂商能力包组态。</td></tr>
+<tr><td><strong>ST、图形程序与任务</strong></td><td><strong>痛点</strong>：程序导入后还要检查任务调了谁，图形网络的注释、端子和连线有没有跟着过来。<br><strong>解决方案</strong>：管理程序对象和任务调用、原生导入、编译、重导受支持的图形程序、核对注释、端子、连线和执行顺序。</td></tr>
+<tr><td><strong>编译、仿真与运行读回</strong></td><td><strong>痛点</strong>：程序编译过了，还是要跑一遍才知道实际值和预期对不对得上。<br><strong>解决方案</strong>：导入原生工程、执行编译和适用的离线仿真、读回实际值和断言结果。</td></tr>
+</tbody></table></div>
+<h2 id="section-dca32cb8">给它一件你自己会验收的事</h2>
+<p>当初做 SyncBridge，我要自己看清改动，确认以后才写回。今天交给 cr-codesys-cli，我还是用同样的标准收工程。区别在于，我可以在开始时把要求交代清楚，结束时拿着<strong>一个能打开的工程、一份实际差异、编译和读回结果，以及可以恢复的原件或备份</strong>来验收。这件事，现在我愿意交给 AI 去做了。</p>
+<p>其实我自己也算是边用边测吧。这几个月用它做了不少项目、库和应用，等用起来相对稳定了，才决定跟大家分享！</p>
+            </div>
+            
+            <section class="article-comments" id="article-end" aria-labelledby="article-comments-title">
+              <small>评论和回复区</small>
+              <h2 id="article-comments-title">评论区预留</h2>
+              <p>这里先保留评论和回复结构，不接入第三方服务。后续统一决定登录、匿名、审核、反垃圾和静态站兼容策略。</p>
+            </section>
+          </div>
+        </div>
+      </article>
+      <div class="article-scroll-actions" aria-label="文章滚动快捷操作">
+        <a href="#article-top" aria-label="回到文章顶端">↑</a>
+        <a href="#article-end" aria-label="跳到文章底端">↓</a>
+      </div>
+    </main>
+  </div>
+  <script src="../../content/site-data.js"></script>
+  <script src="../../content/products-data.js"></script>
+  <script>
+    (() => {
+      const articleNav = document.querySelector(".article-nav");
+      const articleSearchShell = document.getElementById("articleSearchShell");
+      const articleSearchButton = document.getElementById("articleSearchButton");
+      const articleSearchInput = document.getElementById("articleSiteSearch");
+      const articleSearchPanel = document.getElementById("articleSearchPanel");
+      const articleLangToggle = document.getElementById("articleLangToggle");
+      const articleMenuToggle = document.getElementById("articleMobileMenuToggle");
+      const articleMenuPanel = document.getElementById("articleMobileMenuPanel");
+      const articleTocToggle = document.querySelector(".article-toc-toggle");
+      const articleTocBody = document.getElementById("articleTocBody");
+      const homeHref = document.querySelector(".brand").getAttribute("href");
+      const siteData = window.CONTROLROOKIE_SITE_DATA || { articles: [], resources: [], products: [], contacts: [] };
+      let articleUiLang = "zh";
+      let articleSearchFilter = "all";
+
+      const uiText = {
+        zh: {
+          nav: ["关于我", "文章", "产品", "资源", "联系"],
+          back: "返回产品",
+          search: "搜索文章、资源、产品",
+          filters: { all: "全部", article: "文章", resource: "资源", product: "产品", contact: "联系" },
+          empty: "没有匹配结果。",
+          toc: "文章目录",
+          skip: "跳到文章正文",
+          searchButton: "搜索",
+          searchResults: "文章页搜索结果",
+          searchFilters: "搜索筛选",
+          menu: "文章移动主导航",
+          menuOpen: "打开主菜单",
+          menuClose: "关闭主菜单",
+          navLabel: "文章导航",
+          home: "ControlRookie 首页",
+          sections: "页面栏目",
+          breadcrumb: "文章路径",
+          tocLabel: "文章目录",
+          seriesNav: "系列导航",
+          scrollActions: "文章滚动快捷操作",
+          top: "回到文章顶端",
+          bottom: "跳到文章底端",
+        },
+        en: {
+          nav: ["About Me", "Articles", "Products", "Resources", "Contact"],
+          back: "Back to Products",
+          search: "Search articles, resources, products",
+          filters: { all: "All", article: "Articles", resource: "Resources", product: "Products", contact: "Contact" },
+          empty: "No matching results.",
+          toc: "Article Contents",
+          skip: "Skip to article content",
+          searchButton: "Search",
+          searchResults: "Article search results",
+          searchFilters: "Search filters",
+          menu: "Article mobile navigation",
+          menuOpen: "Open primary menu",
+          menuClose: "Close primary menu",
+          navLabel: "Article navigation",
+          home: "ControlRookie home",
+          sections: "Sections",
+          breadcrumb: "Article path",
+          tocLabel: "Article contents",
+          seriesNav: "Series navigation",
+          scrollActions: "Article scroll shortcuts",
+          top: "Back to article top",
+          bottom: "Jump to article end",
+        },
+      };
+
+      const escapeSearchHtml = (value) => String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+      const localized = (value) => typeof value === "string" ? value : (value?.[articleUiLang] || value?.zh || "");
+      const resolveSearchHref = (href) => {
+        if (!href) return homeHref;
+        if (/^https?:\/\//.test(href) || href.startsWith("mailto:")) return href;
+        const homeUrl = new URL(homeHref, window.location.href);
+        if (href.startsWith("#")) return `${homeUrl.href.split("#")[0]}${href}`;
+        return new URL(href, homeUrl).href;
+      };
+      const articleSearchItems = [
+        ...siteData.articles.map((item) => ({ ...item, group: "article" })),
+        ...siteData.resources.map((item) => ({ ...item, group: "resource" })),
+        ...siteData.products.map((item) => ({ ...item, group: "product" })),
+        ...siteData.contacts.map((item) => ({ ...item, group: "contact" })),
+      ];
+
+      const closeArticleSearch = (restoreFocus = false) => {
+        articleSearchShell.classList.remove("open");
+        articleSearchPanel.classList.remove("visible");
+        articleSearchPanel.hidden = true;
+        articleSearchPanel.inert = true;
+        articleNav.classList.remove("search-active");
+        articleSearchButton.setAttribute("aria-expanded", "false");
+        if (restoreFocus) articleSearchButton.focus();
+      };
+      const closeArticleMenu = (restoreFocus = false) => {
+        articleMenuPanel.hidden = true;
+        articleMenuToggle.setAttribute("aria-expanded", "false");
+        articleMenuToggle.setAttribute("aria-label", uiText[articleUiLang].menuOpen);
+        if (restoreFocus) articleMenuToggle.focus();
+      };
+      const closeArticleToc = (restoreFocus = false) => {
+        articleTocToggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus) articleTocToggle.focus();
+      };
+
+      const renderArticleSearch = () => {
+        const query = articleSearchInput.value.trim().toLowerCase();
+        const filters = uiText[articleUiLang].filters;
+        const matches = articleSearchItems.filter((item) => {
+          if (articleSearchFilter !== "all" && item.group !== articleSearchFilter) return false;
+          if (!query) return true;
+          return JSON.stringify(item).toLowerCase().includes(query);
+        }).slice(0, 18);
+        const filterBar = `<div class="search-filter-bar" role="tablist" aria-label="${escapeSearchHtml(uiText[articleUiLang].searchFilters)}">${Object.entries(filters).map(([key, label]) => `<button type="button" role="tab" aria-selected="${articleSearchFilter === key}" class="${articleSearchFilter === key ? "active" : ""}" data-article-search-filter="${key}">${escapeSearchHtml(label)}</button>`).join("")}</div>`;
+        const results = matches.length
+          ? matches.map((item) => `<a class="search-result" href="${escapeSearchHtml(resolveSearchHref(item.searchHref || item.href))}"><span class="search-result-type">${escapeSearchHtml(filters[item.group] || item.group)}</span><strong>${escapeSearchHtml(localized(item.title))}</strong></a>`).join("")
+          : `<div class="search-empty">${escapeSearchHtml(uiText[articleUiLang].empty)}</div>`;
+        articleSearchPanel.innerHTML = `${filterBar}<div class="search-results">${results}</div>`;
+        articleSearchPanel.hidden = false;
+        articleSearchPanel.inert = false;
+        articleSearchShell.classList.add("open");
+        articleSearchPanel.classList.add("visible");
+        articleNav.classList.add("search-active");
+        articleSearchButton.setAttribute("aria-expanded", "true");
+      };
+
+      const applyArticleUiLanguage = (lang) => {
+        articleUiLang = lang;
+        document.querySelectorAll(".article-nav .nav-links a").forEach((node, index) => {
+          node.textContent = uiText[lang].nav[index];
+        });
+        document.querySelectorAll("[data-article-nav]").forEach((node, index) => {
+          node.textContent = uiText[lang].nav[index];
+        });
+        document.querySelectorAll(".article-back, .article-menu-back").forEach((node) => {
+          node.textContent = uiText[lang].back;
+        });
+        articleSearchInput.placeholder = uiText[lang].search;
+        articleSearchInput.setAttribute("aria-label", uiText[lang].search);
+        document.querySelector(".skip-link").textContent = uiText[lang].skip;
+        articleNav.setAttribute("aria-label", uiText[lang].navLabel);
+        document.querySelector(".brand").setAttribute("aria-label", uiText[lang].home);
+        document.querySelector(".article-nav .nav-links").setAttribute("aria-label", uiText[lang].sections);
+        articleSearchButton.setAttribute("aria-label", uiText[lang].searchButton);
+        articleSearchPanel.setAttribute("aria-label", uiText[lang].searchResults);
+        articleMenuPanel.setAttribute("aria-label", uiText[lang].menu);
+        articleMenuToggle.setAttribute("aria-label", articleMenuToggle.getAttribute("aria-expanded") === "true" ? uiText[lang].menuClose : uiText[lang].menuOpen);
+        document.querySelector(".article-breadcrumb").setAttribute("aria-label", uiText[lang].breadcrumb);
+        document.querySelector(".article-toc").setAttribute("aria-label", uiText[lang].tocLabel);
+        document.querySelector(".article-series-nav")?.setAttribute("aria-label", uiText[lang].seriesNav);
+        document.querySelector(".article-scroll-actions").setAttribute("aria-label", uiText[lang].scrollActions);
+        document.querySelector('.article-scroll-actions a[href="#article-top"]').setAttribute("aria-label", uiText[lang].top);
+        document.querySelector('.article-scroll-actions a[href="#article-end"]').setAttribute("aria-label", uiText[lang].bottom);
+        articleTocToggle.querySelector("span").textContent = uiText[lang].toc;
+        articleLangToggle.textContent = lang === "zh" ? "EN" : "中";
+        articleLangToggle.setAttribute("aria-label", lang === "zh" ? "Switch navigation to English" : "切换导航为中文");
+        if (articleSearchPanel.classList.contains("visible")) renderArticleSearch();
+      };
+
+      articleSearchButton.addEventListener("click", () => {
+        closeArticleMenu();
+        articleSearchInput.focus();
+        renderArticleSearch();
+      });
+      articleSearchInput.addEventListener("input", renderArticleSearch);
+      articleSearchPanel.addEventListener("click", (event) => {
+        const filter = event.target.closest("[data-article-search-filter]");
+        if (!filter) return;
+        event.preventDefault();
+        articleSearchFilter = filter.dataset.articleSearchFilter || "all";
+        renderArticleSearch();
+      });
+      articleLangToggle.addEventListener("click", () => applyArticleUiLanguage(articleUiLang === "zh" ? "en" : "zh"));
+      articleMenuToggle.addEventListener("click", () => {
+        if (articleMenuToggle.getAttribute("aria-expanded") === "true") {
+          closeArticleMenu(true);
+          return;
+        }
+        closeArticleSearch();
+        articleMenuPanel.hidden = false;
+        articleMenuToggle.setAttribute("aria-expanded", "true");
+        articleMenuToggle.setAttribute("aria-label", uiText[articleUiLang].menuClose);
+      });
+      articleMenuPanel.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeArticleMenu();
+      });
+      articleTocToggle.addEventListener("click", () => {
+        const expanded = articleTocToggle.getAttribute("aria-expanded") === "true";
+        articleTocToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (articleSearchPanel.classList.contains("visible")) {
+          closeArticleSearch(true);
+          return;
+        }
+        if (articleMenuToggle.getAttribute("aria-expanded") === "true") {
+          closeArticleMenu(true);
+          return;
+        }
+        if (articleTocToggle.getAttribute("aria-expanded") === "true" && window.innerWidth <= 1040) {
+          closeArticleToc(true);
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!articleSearchShell.contains(event.target) && !articleSearchPanel.contains(event.target)) closeArticleSearch();
+        if (!articleMenuToggle.contains(event.target) && !articleMenuPanel.contains(event.target)) closeArticleMenu();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1041) {
+          closeArticleMenu();
+          closeArticleToc();
+        }
+      });
+      applyArticleUiLanguage("zh");
+
+      const copyToClipboard = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      };
+
+      document.querySelectorAll(".code-card, .mermaid-card").forEach((card) => {
+        const label = card.querySelector("small");
+        const code = card.querySelector("pre code");
+        if (!label || !code || card.querySelector(".copy-code-button")) return;
+        const button = document.createElement("button");
+        button.className = "copy-code-button";
+        button.type = "button";
+        button.textContent = "复制";
+        button.addEventListener("click", async () => {
+          await copyToClipboard(code.textContent || "");
+          button.textContent = "已复制";
+          window.setTimeout(() => {
+            button.textContent = "复制";
+          }, 1200);
+        });
+        label.appendChild(button);
+      });
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const createSvgNode = (name, attrs = {}) => {
+        const node = document.createElementNS(svgNS, name);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+        return node;
+      };
+      const parseNode = (token, labels) => {
+        const match = token.trim().match(/^([A-Za-z0-9_]+)(?:\[(.+)\])?$/);
+        if (!match) return null;
+        if (match[2]) labels.set(match[1], match[2]);
+        if (!labels.has(match[1])) labels.set(match[1], match[1]);
+        return match[1];
+      };
+      const splitLabel = (label) => {
+        const text = label.replace(/<[^>]*>/g, "").trim();
+        if (text.length <= 14) return [text];
+        const middle = Math.ceil(text.length / 2);
+        const breakAt = text.indexOf(" ", middle) > -1 ? text.indexOf(" ", middle) : middle;
+        return [text.slice(0, breakAt).trim(), text.slice(breakAt).trim()].filter(Boolean);
+      };
+      const fallbackMermaidLabels = (lines) => {
+        const labels = [];
+        lines.slice(1).forEach((line) => {
+          if (/^(classDef|style|linkStyle|%%)/.test(line)) return;
+          const quoted = [...line.matchAll(/["']([^"']{2,36})["']/g)].map((match) => match[1]);
+          const bracketed = [...line.matchAll(/\[([^\]]{2,36})\]/g)].map((match) => match[1]);
+          const candidate = quoted[0] || bracketed[0] || line.replace(/[-=|>.<:;{}()[\]]+/g, " ").trim();
+          if (candidate && !labels.includes(candidate)) labels.push(candidate);
+        });
+        return labels.slice(0, 8);
+      };
+      const renderMermaidFallback = (card, lines, cardIndex) => {
+        const labels = fallbackMermaidLabels(lines);
+        if (!labels.length) return false;
+        const width = 680;
+        const rowHeight = 46;
+        const height = 48 + labels.length * rowHeight;
+        const svg = createSvgNode("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Mermaid diagram summary" });
+        labels.forEach((label, index) => {
+          const y = 24 + index * rowHeight;
+          const group = createSvgNode("g");
+          const dot = createSvgNode("circle", { cx: 38, cy: y + 18, r: 4 });
+          dot.classList.add("mermaid-node");
+          group.appendChild(dot);
+          if (index < labels.length - 1) {
+            const line = createSvgNode("line", { x1: 38, y1: y + 24, x2: 38, y2: y + rowHeight + 12 });
+            line.classList.add("mermaid-edge");
+            group.appendChild(line);
+          }
+          const rect = createSvgNode("rect", { x: 62, y, width: width - 96, height: 36, rx: 12 });
+          rect.classList.add("mermaid-node");
+          group.appendChild(rect);
+          const text = createSvgNode("text", { x: 82, y: y + 23 });
+          text.classList.add("mermaid-label");
+          text.textContent = label.length > 34 ? `${label.slice(0, 34)}...` : label;
+          group.appendChild(text);
+          svg.appendChild(group);
+        });
+        const pre = card.querySelector("pre");
+        pre.classList.add("mermaid-source");
+        card.appendChild(svg);
+        return true;
+      };
+      const renderMermaidCard = (card, cardIndex = 0) => {
+        const code = card.querySelector("pre code");
+        if (!code || card.querySelector("svg")) return;
+        const lines = (code.textContent || "").split("\n").map((line) => line.trim()).filter(Boolean);
+        const direction = lines[0] && lines[0].includes("LR") ? "LR" : "TD";
+        const labels = new Map();
+        const edges = [];
+        lines.slice(1).forEach((line) => {
+          const parts = line.split("-->");
+          if (parts.length !== 2) return;
+          const from = parseNode(parts[0], labels);
+          const to = parseNode(parts[1], labels);
+          if (from && to) edges.push([from, to]);
+        });
+        const ids = [...labels.keys()];
+        if (!ids.length || !edges.length) {
+          renderMermaidFallback(card, lines, cardIndex);
+          return;
+        }
+        const horizontal = direction === "LR";
+        const nodeWidth = horizontal ? 150 : 250;
+        const nodeHeight = 54;
+        const gap = horizontal ? 46 : 34;
+        const width = horizontal ? Math.max(640, ids.length * nodeWidth + (ids.length - 1) * gap + 64) : 680;
+        const height = horizontal ? 150 : Math.max(160, ids.length * nodeHeight + (ids.length - 1) * gap + 64);
+        const positions = new Map();
+        ids.forEach((id, index) => {
+          const x = horizontal ? 32 + index * (nodeWidth + gap) : (width - nodeWidth) / 2;
+          const y = horizontal ? 48 : 32 + index * (nodeHeight + gap);
+          positions.set(id, { x, y });
+        });
+        const svg = createSvgNode("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Mermaid diagram" });
+        const markerId = `mermaid-arrow-${cardIndex}`;
+        const defs = createSvgNode("defs");
+        const marker = createSvgNode("marker", { id: markerId, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+        const arrow = createSvgNode("path", { d: "M 0 0 L 10 5 L 0 10 z" });
+        arrow.classList.add("mermaid-arrow");
+        marker.appendChild(arrow);
+        defs.appendChild(marker);
+        svg.appendChild(defs);
+        edges.forEach(([from, to]) => {
+          const a = positions.get(from);
+          const b = positions.get(to);
+          const line = createSvgNode("line", {
+            x1: horizontal ? a.x + nodeWidth : a.x + nodeWidth / 2,
+            y1: horizontal ? a.y + nodeHeight / 2 : a.y + nodeHeight,
+            x2: horizontal ? b.x : b.x + nodeWidth / 2,
+            y2: horizontal ? b.y + nodeHeight / 2 : b.y,
+          });
+          line.classList.add("mermaid-edge");
+          line.setAttribute("marker-end", `url(#${markerId})`);
+          svg.appendChild(line);
+        });
+        ids.forEach((id) => {
+          const pos = positions.get(id);
+          const group = createSvgNode("g");
+          const rect = createSvgNode("rect", { x: pos.x, y: pos.y, width: nodeWidth, height: nodeHeight, rx: 14 });
+          rect.classList.add("mermaid-node");
+          group.appendChild(rect);
+          const text = createSvgNode("text", { x: pos.x + nodeWidth / 2, y: pos.y + nodeHeight / 2 - 6, "text-anchor": "middle" });
+          splitLabel(labels.get(id)).slice(0, 2).forEach((line, index) => {
+            const tspan = createSvgNode("tspan", { x: pos.x + nodeWidth / 2, dy: index === 0 ? 0 : 17 });
+            tspan.textContent = line;
+            text.appendChild(tspan);
+          });
+          text.classList.add("mermaid-label");
+          group.appendChild(text);
+          svg.appendChild(group);
+        });
+        const pre = card.querySelector("pre");
+        pre.classList.add("mermaid-source");
+        card.appendChild(svg);
+      };
+
+      document.querySelectorAll(".mermaid-card").forEach(renderMermaidCard);
+
+      const tocLinks = [...document.querySelectorAll(".article-toc a")];
+      const articleHeadings = [...document.querySelectorAll(".article-content h2[id], .article-content h3[id]")];
+      const tocById = new Map(tocLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+      const setActiveToc = (id) => {
+        tocLinks.forEach((link) => {
+          const active = decodeURIComponent(link.hash.slice(1)) === id;
+          link.classList.toggle("is-active", active);
+          if (active) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      };
+      let tocFrame = 0;
+      const updateActiveToc = () => {
+        if (!articleHeadings.length) return;
+        const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 0;
+        const marker = navHeight + 86;
+        let current = articleHeadings[0].id;
+        for (const heading of articleHeadings) {
+          if (heading.getBoundingClientRect().top <= marker) {
+            current = heading.id;
+          } else {
+            break;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+          current = articleHeadings[articleHeadings.length - 1].id;
+        }
+        if (tocById.has(current)) setActiveToc(current);
+      };
+      const scheduleTocUpdate = () => {
+        if (tocFrame) return;
+        tocFrame = window.requestAnimationFrame(() => {
+          tocFrame = 0;
+          updateActiveToc();
+        });
+      };
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const id = decodeURIComponent(link.hash.slice(1));
+          const target = document.getElementById(id);
+          if (!target) return;
+          event.preventDefault();
+          window.history.pushState(null, "", link.hash);
+          const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 0;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 28;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: "instant" });
+          if (window.innerWidth <= 1040) closeArticleToc();
+          if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          updateActiveToc();
+        });
+      });
+      window.addEventListener("scroll", scheduleTocUpdate, { passive: true });
+      window.addEventListener("resize", scheduleTocUpdate);
+      window.addEventListener("hashchange", updateActiveToc);
+      updateActiveToc();
+    })();
+  </script>
+</body>
+</html>

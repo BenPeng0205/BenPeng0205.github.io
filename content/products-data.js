@@ -1,6 +1,65 @@
 // 官网受控发布接口生成的产品目录。
 window.CONTROLROOKIE_MANAGED_PRODUCTS = [
   {
+    "id": "cr-codesys-cli",
+    "contentId": "cr-codesys-cli-product-introduction",
+    "type": {
+      "zh": "产品",
+      "en": "Product"
+    },
+    "title": {
+      "zh": "cr-codesys-cli",
+      "en": "cr-codesys-cli"
+    },
+    "copy": {
+      "zh": "让 AI 通过工程 Harness 安全读写 CODESYS 工程，支持并行编译、结果回读和恢复核对。",
+      "en": "Read, edit and verify CODESYS projects with an engineering harness."
+    },
+    "href": "products/cr-codesys-cli/index.html",
+    "version": "V1.0",
+    "cardPills": {
+      "zh": [
+        "CODESYS",
+        "CLI",
+        "工程 Harness"
+      ],
+      "en": [
+        "CODESYS",
+        "CLI",
+        "Engineering Harness"
+      ]
+    },
+    "status": {
+      "zh": "规划中",
+      "en": "Planned"
+    },
+    "access": {
+      "zh": "受控开放",
+      "en": "Controlled"
+    },
+    "pain": {
+      "zh": "让 AI 通过工程 Harness 安全读写 CODESYS 工程，支持并行编译、结果回读和恢复核对。",
+      "en": "Read, edit and verify CODESYS projects with an engineering harness."
+    },
+    "capabilities": {
+      "zh": [],
+      "en": []
+    },
+    "workflow": {
+      "zh": [],
+      "en": []
+    },
+    "delivery": {
+      "zh": "具体交付范围以产品说明为准。",
+      "en": "Delivery scope follows the product specification."
+    },
+    "cover": "assets/products/cr-codesys-cli/cli-product-cover-line-art.png",
+    "cardCoverFocus": "center",
+    "aliases": "",
+    "keywords": "cr-codesys-cli cr-codesys-cli",
+    "publishAt": "2026-12-31T19:30:00+08:00"
+  },
+  {
     "id": "cr-iec-converter",
     "contentId": "cr-iec-converter-20261117",
     "type": {
